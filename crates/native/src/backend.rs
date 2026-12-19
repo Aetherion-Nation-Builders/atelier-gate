@@ -4746,7 +4746,7 @@ mod tests {
     /// channel, and not for one without it (SolidCraft).
     #[test]
     fn a_nightly_is_never_a_stable_track_release_for_an_app_without_a_separate_channel() {
-        let app = (&artcraft_launcher_core::upstream_apps::SOLIDCRAFT);
+        let app = &artcraft_launcher_core::upstream_apps::SOLIDCRAFT;
         assert!(!app.has_separate_nightly_channel(), "the community app is the non-roster example");
         let mut nightly = Release { tag: "v0.9.0-nightly.20261028".into(), version: version::parse("v0.9.0-nightly.20261028"), ..Default::default() };
         nightly.prerelease = true;

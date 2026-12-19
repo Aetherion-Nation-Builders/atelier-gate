@@ -90,7 +90,7 @@ mod tests {
 
     #[test]
     fn signed_identity_binds_the_app_release_and_exact_checksum() {
-        let app = (&artcraft_launcher_core::upstream_apps::SOLIDCRAFT);
+        let app = &artcraft_launcher_core::upstream_apps::SOLIDCRAFT;
         let tag = "v0.66.0";
         let name = "solidcraft-0.66.0-linux-aarch64.AppImage";
         let sha = "a".repeat(64);

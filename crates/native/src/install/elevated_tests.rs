@@ -392,7 +392,7 @@ fn a_held_program_can_still_be_started_but_not_replaced() {
 
 #[test]
 fn a_community_app_is_refused_before_any_prompt() {
-    let community = (&artcraft_launcher_core::upstream_apps::SOLIDCRAFT);
+    let community = &artcraft_launcher_core::upstream_apps::SOLIDCRAFT;
     assert_eq!(community.kind, AppKind::Community);
     let refused = refusal(community).unwrap();
     assert!(refused.contains("Nothing was changed") && refused.contains(community.name), "{refused}");

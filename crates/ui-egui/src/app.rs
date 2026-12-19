@@ -2738,7 +2738,7 @@ mod tests {
     fn nightly_only_status_text_distinguishes_official_from_community() {
         set_current(crate::i18n::Lang::EN);
         let official = AppEntry::new(artcraft_launcher_core::CraftApp::by_id("soundcraft").unwrap());
-        let community = AppEntry::new((&artcraft_launcher_core::upstream_apps::SOLIDCRAFT));
+        let community = AppEntry::new(&artcraft_launcher_core::upstream_apps::SOLIDCRAFT);
         assert_eq!(crate::model::entry_status_text(&official, &AppStatus::NoRelease, true), ("Nightly only".into(), crate::model::Tone::Info));
         assert_eq!(crate::model::entry_status_text(&community, &AppStatus::NoRelease, true), ("Coming soon".into(), crate::model::Tone::Faint));
     }

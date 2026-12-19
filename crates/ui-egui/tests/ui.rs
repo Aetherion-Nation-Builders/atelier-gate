@@ -5399,7 +5399,10 @@ fn the_rate_limit_notice_never_runs_under_the_footer_links() {
         assert!(notice.width() >= 120.0 && notice.right() <= width, "{width}: notice {notice:?}");
         // Everything on the footer's right: the Nation and GitHub icons and the social icons.
         let mut right = Vec::new();
-        for label in ["Nation", "GitHub", "X", "YouTube", "TikTok", "Instagram", "LinkedIn"] {
+        // Atelier: the Nation's icon in place of upstream's website and Discord icons, and only the
+        // social accounts the Nation lists.
+        let social = artcraft_launcher_core::catalog::SOCIAL.map(|(service, _)| service);
+        for label in ["Nation", "GitHub"].into_iter().chain(social) {
             // Centred on the notice's line: a card's "GitHub" link scrolled near the footer is not on it.
             right.extend(h.query_all_by_label(label).map(|n| n.rect()).filter(|r| (r.center().y - notice.center().y).abs() < 4.0));
         }

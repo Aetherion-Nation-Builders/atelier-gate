@@ -1046,7 +1046,7 @@ mod tests {
 
     #[test]
     fn third_party_lookups_offer_no_nightly_and_stop_one_page_past_them() {
-        let repo = (&artcraft_launcher_core::upstream_apps::SOLIDCRAFT).repo;
+        let repo = artcraft_launcher_core::upstream_apps::SOLIDCRAFT.repo;
         let (_temp, source) = fresh_source();
         let mut asked = 0;
         // Main offered a third-party app's Nightly here; no app's ordinary track does now, so the
@@ -1114,7 +1114,7 @@ mod tests {
         // MailCraft moved from `UCS-Care-Group` to `UCSLabs` (#1593). Before the rename the new name
         // is a 404, after it the new name answers: either way the release is found once, and its
         // downloads belong to the repo that answered.
-        let mut app = *(&artcraft_launcher_core::upstream_apps::MAILCRAFT);
+        let mut app = artcraft_launcher_core::upstream_apps::MAILCRAFT;
         app.repo = "UCSLabs/mailcraft";
         app.former_repo = Some("UCS-Care-Group/mailcraft");
         let app = &app;
@@ -1150,7 +1150,7 @@ mod tests {
     #[test]
     fn a_release_saved_under_the_former_name_still_stands_in() {
         // Checked before the rename, opened offline after it: nothing is saved under the new name.
-        let mut app = *(&artcraft_launcher_core::upstream_apps::MAILCRAFT);
+        let mut app = artcraft_launcher_core::upstream_apps::MAILCRAFT;
         app.repo = "UCSLabs/mailcraft";
         app.former_repo = Some("UCS-Care-Group/mailcraft");
         let app = &app;
@@ -1161,7 +1161,7 @@ mod tests {
     #[test]
     fn a_failed_lookup_is_not_retried_under_the_former_name() {
         // A rate limit or network error says nothing about which name holds the release.
-        let app = (&artcraft_launcher_core::upstream_apps::MAILCRAFT);
+        let app = &artcraft_launcher_core::upstream_apps::MAILCRAFT;
         let asked = Cell::new(0);
         let answer = with_former(
             &ReleaseQuery::for_app(app, app.repo),

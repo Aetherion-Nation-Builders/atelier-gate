@@ -216,13 +216,13 @@ fn persisted_scheduling_keys_keep_each_apps_existing_identity() {
     assert_eq!(key(cad, Platform { os: Os::Windows, arch: Arch::X64 }), "craft-nightly/v1:storytold/cadcraft:cadcraft:Windows:X64:CADCraftWindowsV1");
     let pdf = CraftApp::by_id("pdfcraft").unwrap();
     assert_eq!(key(pdf, Platform { os: Os::Linux, arch: Arch::X64 }), "craft-nightly/v1:storytold/pdfcraft:pdfcraft:Linux:X64:PdfCraftLinuxV1");
-    let ca = (&artcraft_launcher_core::upstream_apps::CRAFT_ANYTHING);
+    let ca = &artcraft_launcher_core::upstream_apps::CRAFT_ANYTHING;
     assert_eq!(
         key(ca, Platform { os: Os::Linux, arch: Arch::X64 }),
         "craft-nightly/v1:storytold/craft-anything:craft-anything:Linux:X64:CraftAnythingLinuxV1"
     );
     // An app with no Nightly adapter keeps its one shared unsupported identity.
-    let solid = (&artcraft_launcher_core::upstream_apps::SOLIDCRAFT);
+    let solid = &artcraft_launcher_core::upstream_apps::SOLIDCRAFT;
     assert_eq!(key(solid, Platform { os: Os::Linux, arch: Arch::X64 }), "craft-nightly/v1:tangency-labs/solidcraft:solidcraft:Linux:X64:unsupported");
 }
 

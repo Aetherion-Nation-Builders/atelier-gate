@@ -165,7 +165,7 @@ fn shared_selection_a_feed_repo_rename_keeps_the_apps_separate_channel_policy() 
     let photo = release_query(Some(&feed), CraftApp::by_id("photocraft").unwrap());
     assert_eq!(photo.repo, "storytold/photocraft-studio");
     assert!(photo.separate_nightly, "the policy follows the app, not the renamed repo string");
-    assert!(!release_query(Some(&feed), (&artcraft_launcher_core::upstream_apps::SOLIDCRAFT)).separate_nightly);
+    assert!(!release_query(Some(&feed), &artcraft_launcher_core::upstream_apps::SOLIDCRAFT).separate_nightly);
 }
 
 #[test]

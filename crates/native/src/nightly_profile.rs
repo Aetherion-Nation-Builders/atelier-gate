@@ -1000,7 +1000,7 @@ mod tests {
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
 
-        let ca = (&artcraft_launcher_core::upstream_apps::CRAFT_ANYTHING);
+        let ca = &artcraft_launcher_core::upstream_apps::CRAFT_ANYTHING;
         let ca_linux = for_app(ca, linux).unwrap();
         assert_eq!(ca_linux.display(), "CraftAnything");
         assert_eq!(ca_linux.package_id(), "ai.storyteller.craft-anything.nightly");
@@ -1036,8 +1036,8 @@ mod tests {
         assert_eq!(format!("{pdf_mac:?}"), "PdfCraftMacV1");
 
         // Community apps and unknown IDs are refused.
-        assert!(for_app((&artcraft_launcher_core::upstream_apps::SOLIDCRAFT), linux).is_err());
-        assert!(for_app((&artcraft_launcher_core::upstream_apps::MAILCRAFT), linux).is_err());
+        assert!(for_app(&artcraft_launcher_core::upstream_apps::SOLIDCRAFT, linux).is_err());
+        assert!(for_app(&artcraft_launcher_core::upstream_apps::MAILCRAFT, linux).is_err());
         let unknown = CraftApp { id: "unknown-app", repo: "storytold/unknown-app", ..*ca };
         assert!(for_app(&unknown, linux).is_err());
         let community = CraftApp { kind: artcraft_launcher_core::catalog::AppKind::Community, ..*ca };
@@ -1219,7 +1219,7 @@ mod tests {
         assert!(row.validate_record(&paths, &crate::manifest::Record { files: vec![PathBuf::from("/tmp/x")], ..flatpak }).is_err());
 
         // Hyphenated app IDs use the underscore-sanitized Flatpak application ID.
-        let ca = for_app((&artcraft_launcher_core::upstream_apps::CRAFT_ANYTHING), Platform { os: Os::Linux, arch: Arch::X64 }).unwrap();
+        let ca = for_app(&artcraft_launcher_core::upstream_apps::CRAFT_ANYTHING, Platform { os: Os::Linux, arch: Arch::X64 }).unwrap();
         let ca_flatpak = crate::manifest::Record {
             version: version.into(),
             kind: PackageKind::Flatpak,
