@@ -751,7 +751,7 @@ repo = "storytold/photocraft"
         // MailCraft moved from `UCS-Care-Group` to `UCSLabs` (#1593): a feed still naming the former
         // repo is used, with downloads checked against that repo, and "no release" under one name
         // sends the launcher to GitHub, where the other name is asked too.
-        let mut mailcraft = *app("mailcraft");
+        let mut mailcraft = crate::upstream_apps::MAILCRAFT;
         mailcraft.repo = "UCSLabs/mailcraft";
         mailcraft.former_repo = Some("UCS-Care-Group/mailcraft");
         let mailcraft = &mailcraft;
@@ -914,7 +914,7 @@ repo = "storytold/photocraft"
         let photo = app("photocraft");
         let parsed = |channels: &str| {
             Feed::parse_catalog_toml(&format!(
-                "generated_at = \"2026-10-09T13:00:00Z\"\n[[apps]]\nid = \"photocraft\"\nrepo = \"storytold/photocraft\"\n{channels}"
+                "generated_at = \"2026-10-09T13:00:00Z\"\n[[apps]]\nid = \"photocraft\"\nrepo = \"Aetherion-Nation-Builders/atelier-pigment\"\n{channels}"
             ))
             .unwrap()
         };
@@ -939,42 +939,42 @@ repo = "storytold/photocraft"
 
 [launcher]
 id = "artcraft-launcher"
-repo = "storytold/craft-launcher"
+repo = "Aetherion-Nation-Builders/atelier-gate"
 [launcher.releases.stable]
 tag = "v0.20.4"
 version = "0.20.4"
-html_url = "https://github.com/storytold/craft-launcher/releases/tag/v0.20.4"
+html_url = "https://github.com/Aetherion-Nation-Builders/atelier-gate/releases/tag/v0.20.4"
 prerelease = false
 [[launcher.releases.stable.assets]]
 name = "artcraft-launcher-0.20.4-macos-universal.dmg"
-download_url = "https://github.com/storytold/craft-launcher/releases/download/v0.20.4/artcraft-launcher-0.20.4-macos-universal.dmg"
+download_url = "https://github.com/Aetherion-Nation-Builders/atelier-gate/releases/download/v0.20.4/artcraft-launcher-0.20.4-macos-universal.dmg"
 sha256 = "{HASH}"
 
 [[apps]]
 id = "photocraft"
-repo = "storytold/photocraft"
+repo = "Aetherion-Nation-Builders/atelier-pigment"
 [apps.releases.stable]
 tag = "v0.23.1"
 version = "0.23.1"
-html_url = "https://github.com/storytold/photocraft/releases/tag/v0.23.1"
+html_url = "https://github.com/Aetherion-Nation-Builders/atelier-pigment/releases/tag/v0.23.1"
 prerelease = false
 [[apps.releases.stable.assets]]
 name = "photocraft-0.23.1-macos-universal.dmg"
-download_url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-macos-universal.dmg"
+download_url = "https://github.com/Aetherion-Nation-Builders/atelier-pigment/releases/download/v0.23.1/photocraft-0.23.1-macos-universal.dmg"
 sha256 = "{HASH}"
 [apps.releases.prerelease]
 tag = "v0.24.0-rc.1"
 version = "0.24.0-rc.1"
-html_url = "https://github.com/storytold/photocraft/releases/tag/v0.24.0-rc.1"
+html_url = "https://github.com/Aetherion-Nation-Builders/atelier-pigment/releases/tag/v0.24.0-rc.1"
 prerelease = true
 [apps.releases.nightly]
 tag = "v0.24.0-nightly.20261009.1.1"
 version = "0.24.0-nightly.20261009.1.1"
-html_url = "https://github.com/storytold/photocraft/releases/tag/v0.24.0-nightly.20261009.1.1"
+html_url = "https://github.com/Aetherion-Nation-Builders/atelier-pigment/releases/tag/v0.24.0-nightly.20261009.1.1"
 prerelease = true
 [[apps.releases.nightly.assets]]
 name = "photocraft-0.24.0-nightly.20261009.1.1-linux-x86_64.AppImage"
-download_url = "https://github.com/storytold/photocraft/releases/download/v0.24.0-nightly.20261009.1.1/photocraft-0.24.0-nightly.20261009.1.1-linux-x86_64.AppImage"
+download_url = "https://github.com/Aetherion-Nation-Builders/atelier-pigment/releases/download/v0.24.0-nightly.20261009.1.1/photocraft-0.24.0-nightly.20261009.1.1-linux-x86_64.AppImage"
 sha256 = "{HASH}"
 "#
         );
@@ -1009,15 +1009,15 @@ sha256 = "{HASH}"
 
 [[apps]]
 id = "soundcraft"
-repo = "storytold/soundcraft"
+repo = "Aetherion-Nation-Builders/atelier-frequency"
 [apps.releases.nightly]
 tag = "v0.1.0-nightly.20261009.1.1"
 version = "0.1.0-nightly.20261009.1.1"
-html_url = "https://github.com/storytold/soundcraft/releases/tag/v0.1.0-nightly.20261009.1.1"
+html_url = "https://github.com/Aetherion-Nation-Builders/atelier-frequency/releases/tag/v0.1.0-nightly.20261009.1.1"
 prerelease = true
 [[apps.releases.nightly.assets]]
 name = "soundcraft-0.1.0-nightly.20261009.1.1-linux-x86_64.AppImage"
-download_url = "https://github.com/storytold/soundcraft/releases/download/v0.1.0-nightly.20261009.1.1/soundcraft-0.1.0-nightly.20261009.1.1-linux-x86_64.AppImage"
+download_url = "https://github.com/Aetherion-Nation-Builders/atelier-frequency/releases/download/v0.1.0-nightly.20261009.1.1/soundcraft-0.1.0-nightly.20261009.1.1-linux-x86_64.AppImage"
 sha256 = "{HASH}"
 "#
         );

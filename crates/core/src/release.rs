@@ -905,7 +905,8 @@ mod tests {
         // Authored representative metadata; not a claim about live SolidCraft releases.
         let json = r#"[{"tag_name":"v2.0.0-dev.nightly.1","prerelease":true},{"tag_name":"v1.0.0-beta.1","prerelease":true},{"tag_name":"v0.9.0","prerelease":false}]"#;
         for id in ["solidcraft", "filmcraft", "photocraft"] {
-            let repo = crate::CraftApp::by_id(id).unwrap().repo;
+            // Atelier Gate: SolidCraft is not in Gate's catalog; upstream's values stand in.
+            let repo = crate::CraftApp::by_id(id).map_or(crate::upstream_apps::SOLIDCRAFT.repo, |a| a.repo);
             assert_eq!(parse_github_release_list(json, repo, true).unwrap().unwrap().tag, "v1.0.0-beta.1", "{id}");
             assert_eq!(parse_github_release_list(json, repo, false).unwrap().unwrap().tag, "v0.9.0", "{id}");
         }
@@ -914,15 +915,18 @@ mod tests {
     fn a_feed_repo_rename_or_a_missing_prerelease_flag_cannot_bring_photocraft_nightlies_back() {
         let app = crate::CraftApp::by_id("photocraft").unwrap();
         let feed =
-            crate::feed::Feed::parse(r#"{"repo_renames":[{"old_name":"storytold/photocraft","new_name":"storytold/photocraft-studio"}]}"#).unwrap();
+            crate::feed::Feed::parse(r#"{"repo_renames":[{"old_name":"Aetherion-Nation-Builders/atelier-pigment","new_name":"Aetherion-Nation-Builders/atelier-pigment-studio"}]}"#).unwrap();
         let query = ReleaseQuery::for_app(app, feed.repo_for(app));
-        assert_eq!(query.repo, "storytold/photocraft-studio");
+        assert_eq!(query.repo, "Aetherion-Nation-Builders/atelier-pigment-studio");
         let flagged =
             r#"[{"tag_name":"v2.0.0-nightly.20261123.1.1.gabcdefabcdef","prerelease":true},{"tag_name":"v1.0.0-beta.1","prerelease":true}]"#;
         assert_eq!(parse_github_release_list(flagged, &query.repo, true).unwrap().unwrap().tag, "v1.0.0-beta.1");
         let unflagged = r#"[{"tag_name":"v2.0.0-nightly.20261123.1.1.gabcdefabcdef","prerelease":false},{"tag_name":"v1.0.0","prerelease":false}]"#;
         assert_eq!(parse_github_release_list(unflagged, app.repo, true).unwrap().unwrap().tag, "v1.0.0");
         // Any other repo leaves nightlies out of ordinary lookups too.
-        assert_eq!(parse_github_release_list(flagged, "storytold/photocraft-studio", true).unwrap().unwrap().tag, "v1.0.0-beta.1");
+        assert_eq!(
+            parse_github_release_list(flagged, "Aetherion-Nation-Builders/atelier-pigment-studio", true).unwrap().unwrap().tag,
+            "v1.0.0-beta.1"
+        );
     }
 }

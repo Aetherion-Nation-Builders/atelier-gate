@@ -232,7 +232,10 @@ mod tests {
     use serde_json::{Value, json};
 
     fn fixture() -> (Value, Release, &'static CraftApp) {
-        let app = crate::catalog::SUITE.iter().find(|a| a.id == "photocraft").unwrap();
+        // Atelier Gate: upstream's Nightly policy admits only storytold's repos, so the fixture is
+        // Pigment under upstream's repo (Gate's own catalog names the Nation's).
+        let pigment = crate::catalog::SUITE.iter().find(|a| a.id == "photocraft").unwrap();
+        let app: &'static CraftApp = Box::leak(Box::new(CraftApp { repo: "storytold/photocraft", ..*pigment }));
         let tag = "v1.0.0-nightly.20261120.123456.1.gabcdefabcdef";
         let url = format!("https://github.com/{}/releases/download/{tag}/photocraft-nightly.zip", app.repo);
         let sha = "a".repeat(64);
