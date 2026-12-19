@@ -13,9 +13,46 @@ fn icon_revision(id: &str) -> &'static str {
     artcraft_launcher_core::hosted_catalog::metadata(id).map_or("bundled", |m| m.icon_sha256.as_str())
 }
 
+pub(crate) fn custom(ctx: &egui::Context, id: &str) -> Option<egui::TextureHandle> {
+    ctx.data(|data| data.get_temp(egui::Id::unique(("custom-app-icon", id))))
+}
+
+/// The person's own icon for the app in greys, while the app is not installed.
+fn custom_grey(ctx: &egui::Context, id: &str) -> Option<egui::TextureHandle> {
+    ctx.data(|data| data.get_temp(egui::Id::unique(("grey-custom-app-icon", id))))
+}
+
+/// Sets or removes the person's own icon for the app. Its grey copy is made here, since a
+/// texture's pixels cannot be read back later.
+pub(crate) fn set_custom(ctx: &egui::Context, id: &str, image: Option<egui::ColorImage>) {
+    let (key, grey_key) = (egui::Id::unique(("custom-app-icon", id)), egui::Id::unique(("grey-custom-app-icon", id)));
+    if let Some(image) = image {
+        let grey = ctx.load_texture(format!("grey-custom-app-icon-{id}"), in_greys(&image), egui::TextureOptions::LINEAR);
+        let handle = ctx.load_texture(format!("custom-app-icon-{id}"), image, egui::TextureOptions::LINEAR);
+        ctx.data_mut(|data| {
+            data.insert_temp(key, handle);
+            data.insert_temp(grey_key, grey);
+        });
+    } else {
+        ctx.data_mut(|data| {
+            data.remove::<egui::TextureHandle>(key);
+            data.remove::<egui::TextureHandle>(grey_key);
+        });
+    }
+}
+
+fn in_greys(image: &egui::ColorImage) -> egui::ColorImage {
+    let mut pixels: Vec<u8> = image.pixels.iter().flat_map(|p| p.to_array()).collect();
+    desaturate(&mut pixels);
+    egui::ColorImage::from_rgba_premultiplied(image.size, &pixels)
+}
+
 /// A Craft App's icon: in colour, or in greys for an app that is not installed. The grey copy is
-/// made once per app from the same bundled picture and kept in the context.
+/// made once per app from the same picture, bundled or the person's own, and kept in the context.
 pub fn app_image(ctx: &egui::Context, id: &str, in_colour: bool) -> Option<egui::Image<'static>> {
+    if let Some(custom) = if in_colour { custom(ctx, id) } else { custom_grey(ctx, id) } {
+        return Some(egui::Image::new(&custom));
+    }
     let colour = app(id).map(egui::Image::new);
     if in_colour {
         return colour;
@@ -64,15 +101,121 @@ pub fn social(service: &str) -> Option<ImageSource<'static>> {
     })
 }
 
+/// The Lucide glyphs specified for launcher controls. Tint at the point of use.
+pub fn glyph(name: &str) -> Option<ImageSource<'static>> {
+    Some(match name {
+        "arrow-right" => egui::include_image!("../../../assets/ui-icons/arrow-right.svg"),
+        "arrow-up" => egui::include_image!("../../../assets/ui-icons/arrow-up.svg"),
+        "arrow-up-right" => egui::include_image!("../../../assets/ui-icons/arrow-up-right.svg"),
+        "bell" => egui::include_image!("../../../assets/ui-icons/bell.svg"),
+        "boxes" => egui::include_image!("../../../assets/ui-icons/boxes.svg"),
+        "check" => egui::include_image!("../../../assets/ui-icons/check.svg"),
+        "chevron-down" => egui::include_image!("../../../assets/ui-icons/chevron-down.svg"),
+        "download" => egui::include_image!("../../../assets/ui-icons/download.svg"),
+        "ellipsis" => egui::include_image!("../../../assets/ui-icons/ellipsis.svg"),
+        "grid-3x3" => egui::include_image!("../../../assets/ui-icons/grid-3x3.svg"),
+        "layout-grid" => egui::include_image!("../../../assets/ui-icons/layout-grid.svg"),
+        "list" => egui::include_image!("../../../assets/ui-icons/list.svg"),
+        "minus" => egui::include_image!("../../../assets/ui-icons/minus.svg"),
+        "paintbrush" => egui::include_image!("../../../assets/ui-icons/paintbrush.svg"),
+        "palette" => egui::include_image!("../../../assets/ui-icons/palette.svg"),
+        "plus" => egui::include_image!("../../../assets/ui-icons/plus.svg"),
+        "puzzle" => egui::include_image!("../../../assets/ui-icons/puzzle.svg"),
+        "refresh-cw" => egui::include_image!("../../../assets/ui-icons/refresh-cw.svg"),
+        "search" => egui::include_image!("../../../assets/ui-icons/search.svg"),
+        "settings" => egui::include_image!("../../../assets/ui-icons/settings.svg"),
+        "sliders" => egui::include_image!("../../../assets/ui-icons/sliders.svg"),
+        "sliders-horizontal" => egui::include_image!("../../../assets/ui-icons/sliders-horizontal.svg"),
+        "square" => egui::include_image!("../../../assets/ui-icons/square.svg"),
+        "star" => egui::include_image!("../../../assets/ui-icons/star.svg"),
+        "star-filled" => egui::include_image!("../../../assets/ui-icons/star-filled.svg"),
+        "x" => egui::include_image!("../../../assets/ui-icons/x.svg"),
+        _ => return None,
+    })
+}
+
+/// The header's Settings gear (Lucide, white, for tinting).
+pub fn settings() -> ImageSource<'static> {
+    egui::include_image!("../../../assets/ui-icons/settings.svg")
+}
+
+/// The header's announcements bell (Lucide, white, for tinting).
+pub fn bell() -> ImageSource<'static> {
+    egui::include_image!("../../../assets/ui-icons/bell.svg")
+}
+
+pub(crate) fn platform(name: &str) -> Option<ImageSource<'static>> {
+    Some(match name {
+        "macOS" => egui::include_image!("../../../assets/ui-icons/apple.svg"),
+        "Windows" => egui::include_image!("../../../assets/ui-icons/windows.svg"),
+        "Linux" => egui::include_image!("../../../assets/ui-icons/linux.svg"),
+        "FreeBSD" => egui::include_image!("../../../assets/ui-icons/freebsd.svg"),
+        name if name.eq_ignore_ascii_case("web") => social("Website")?,
+        _ => return None,
+    })
+}
+
 /// The Atelier Gate mark (the hidden sun behind a gate): the app icon, also in the header and
 /// the Settings title.
 pub fn gate_mark() -> ImageSource<'static> {
     egui::include_image!("../../../assets/app-icon/artcraft-launcher.svg")
 }
 
+fn nightly_icon_revision(id: &str) -> &'static str {
+    artcraft_launcher_core::hosted_catalog::metadata(id).and_then(|m| m.nightly_icon_sha256.as_deref()).unwrap_or("bundled")
+}
+
+/// Nightly artwork: the signed hosted catalog's nightly icon when one is active (never in Gate,
+/// see `hosted_catalog::ENABLED`), else the app's own icon.
+/// Community or future unknown brands retain their supplied artwork, never a runtime tint.
+fn nightly_app(id: &str) -> Option<ImageSource<'static>> {
+    if let Some(png) = artcraft_launcher_core::hosted_catalog::nightly_icon(id) {
+        let revision = nightly_icon_revision(id);
+        return Some(ImageSource::Bytes { uri: format!("bytes://nightly-icons/{id}/{revision}.png").into(), bytes: png.into() });
+    }
+    // Atelier Gate bundles no separate Pre-Release artwork (upstream's is the storytold apps'
+    // own): a Developer Build shows the Atelier app's icon, and the tag beside its title.
+    Some(match id {
+        artcraft_launcher_core::catalog::LAUNCHER_ID => gate_mark(),
+        _ => return app(id),
+    })
+}
+
+/// Nightly-only artwork; the explicit translated Developer Build tag stays beside the title.
+/// Stable cards and the ordinary Launcher's Settings hero never use these sources.
+pub(crate) fn nightly_icon(ui: &mut egui::Ui, id: &str, name: &str, size: f32) {
+    let Some(source) = nightly_app(id) else { return };
+    let name = format!("{name} · {}", tl!("Developer Build"));
+    ui.add(egui::Image::new(source).fit_to_exact_size(egui::Vec2::splat(size)).alt_text(crate::i18n::fmt(tl!("{name} icon"), &[("name", &name)])));
+}
+
 #[cfg(test)]
 mod tests {
-    use super::desaturate;
+    use super::{app_image, desaturate, in_greys, nightly_app, nightly_icon_revision, set_custom};
+
+    #[test]
+    fn a_custom_icon_is_grey_while_its_app_is_not_installed() {
+        let ctx = egui::Context::default();
+        let texture = |in_colour| match app_image(&ctx, "photocraft", in_colour).unwrap().source(&ctx) {
+            egui::ImageSource::Texture(texture) => Some(texture.id),
+            _ => None,
+        };
+        let bundled_grey = texture(false);
+        let red = egui::ColorImage::filled([2, 2], egui::Color32::RED);
+        assert!(in_greys(&red).pixels.iter().all(|p| p.r() == p.g() && p.g() == p.b() && p.a() == 255));
+        set_custom(&ctx, "photocraft", Some(red));
+        assert!(texture(true).is_some() && texture(false).is_some());
+        assert!(texture(false) != texture(true) && texture(false) != bundled_grey, "the grey copy is of the custom icon");
+        set_custom(&ctx, "photocraft", None);
+        assert_eq!(texture(false), bundled_grey, "Reset brings the bundled icon back, grey too");
+    }
+
+    #[test]
+    fn nightly_icon_falls_back_to_bundled_or_app_icon_when_unactivated() {
+        assert_eq!(nightly_icon_revision("photocraft"), "bundled");
+        assert!(nightly_app("photocraft").is_some());
+        assert!(nightly_app("nonexistent-app-id").is_none());
+    }
 
     #[test]
     fn grey_pixels_have_no_colour_and_keep_their_alpha() {

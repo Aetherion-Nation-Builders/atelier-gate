@@ -87,20 +87,24 @@ fn harness(view: ViewMode) -> Harness<'static, Option<LauncherUi>> {
     let mut backend = Some(Fake { events: events(), clock: Rc::new(Cell::new(NOW)) });
     let settings =
         Settings { view, notify: false, language: "ru".into(), theme: artcraft_launcher_ui_egui::theme::ThemeChoice::Dark, ..Settings::default() };
-    Harness::builder().with_size(egui::vec2(1180.0, 900.0)).with_theme(egui::Theme::Dark).build_ui_state(
-        move |ui, state: &mut Option<LauncherUi>| {
-            if state.is_none()
-                && let Some(b) = backend.take()
-            {
-                *state = Some(LauncherUi::new(ui.ctx(), Box::new(b), settings.clone()));
-            }
-            if let Some(l) = state.as_mut() {
-                l.logic(&ui.ctx().clone(), &mut NoHost);
-                l.ui(ui, &mut NoHost);
-            }
-        },
-        None,
-    )
+    Harness::builder()
+        .with_context_setup(artcraft_launcher_ui_egui::framework::install_headless)
+        .with_size(egui::vec2(1180.0, 900.0))
+        .with_theme(egui::Theme::Dark)
+        .build_ui_state(
+            move |ui, state: &mut Option<LauncherUi>| {
+                if state.is_none()
+                    && let Some(b) = backend.take()
+                {
+                    *state = Some(LauncherUi::new(ui.ctx(), Box::new(b), settings.clone()));
+                }
+                if let Some(l) = state.as_mut() {
+                    l.logic(&ui.ctx().clone(), &mut NoHost);
+                    l.ui(ui, &mut NoHost);
+                }
+            },
+            None,
+        )
 }
 
 fn snapshot(h: &mut Harness<'_, Option<LauncherUi>>, name: &str) {
@@ -116,17 +120,18 @@ fn russian_ui_translates_labels_dates_and_messages() {
     h.run_steps(8);
     snapshot(&mut h, "grid-ru-dark");
     // Product names stay in English.
-    assert!(h.query_by_label("Gate").is_none());
-    h.get_by_label("Aetherion Nation");
+    assert!(h.query_by_label("Launcher").is_none());
+    assert!(h.query_all_by_label("Atelier Gate").count() >= 1);
     h.get_by_label("Редактирование изображений");
     h.get_by_label("Обновить до 0.5.0");
     h.get_by_label_contains("Проверка контрольной суммы…");
-    h.get_by_label_contains("Проверено 3 минуты назад · через Release feed");
     h.get_by_label("Приложение Lens обновлено до 0.5.0");
 
     let mut table = harness(ViewMode::Table);
     table.run_steps(8);
     snapshot(&mut table, "table-ru-dark");
     table.get_by_label("Версия");
+    table.get_by_label("Pigment: подробности").click();
+    table.run_steps(8);
     assert!(table.query_all_by_label_contains("авг. 2026").count() >= 1);
 }

@@ -212,12 +212,12 @@ pub fn claim(wake: Wake) -> Instance {
                 // again because the proven launcher may have quit and something else taken the port.
                 Instance::Secondary
             } else {
-                log::warn!("whatever holds the launcher's port didn't prove it is ArtCraft Launcher and kept the port; starting anyway");
+                log::warn!("whatever holds the launcher's port didn't prove it is Atelier Gate and kept the port; starting anyway");
                 Instance::Primary(channel().1)
             }
         }
         Ok(Answer::Unrelated) => {
-            log::warn!("something on the launcher's port didn't prove it is this account's ArtCraft Launcher; starting anyway");
+            log::warn!("something on the launcher's port didn't prove it is this account's Atelier Gate; starting anyway");
             Instance::Primary(channel().1)
         }
         Ok(Answer::Legacy) => {

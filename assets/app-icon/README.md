@@ -11,7 +11,8 @@ machine name.
 - `artcraft-launcher.svg`: the master; also the hicolor scalable icon and the mark Gate draws in
   its header and Settings.
 - `artcraft-launcher-1024.png`: 1024 px render, with extra transparent margin for Apple's icon grid.
-- `artcraft-launcher.icns`: macOS bundle icon (`CFBundleIconFile`).
+- `artcraft-launcher.icns`: macOS bundle icon (`CFBundleIconFile`), with legacy RGB and masks
+  for 16 and 32 px non-Retina slots. The artwork and the other slots' PNGs are unchanged.
 - `artcraft-launcher.ico`: Windows icon, 16–256 px, embedded in the `.exe` by
   `apps/artcraft-launcher/build.rs` and used by the MSI.
 - `hicolor/<size>/apps/ai.storyteller.artcraft-launcher.png` (16–512) and

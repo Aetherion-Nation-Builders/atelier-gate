@@ -44,7 +44,11 @@ pub struct CraftApp {
     pub ink_dark: [u8; 3],
     /// GitHub `owner/repo`.
     pub repo: &'static str,
-    /// Older names its release assets may carry (PdfCraft shipped as PrintCraft until 0.2.1).
+    /// The repo's `owner/repo` before its owner was renamed, asked whenever `repo` has no release, so
+    /// the launcher works on either side of the rename (MailCraft: `UCS-Care-Group` became `UCSLabs`).
+    // lean: one former name; drop it once the old name stops redirecting (storytold/craft-launcher#1593).
+    pub former_repo: Option<&'static str>,
+    /// Older names its release assets may carry (`PdfCraft` shipped as `PrintCraft` until 0.2.1).
     pub former_ids: &'static [&'static str],
     /// Older display names its installers registered (PdfCraft's MSI said PrintCraft until 0.2.1).
     pub former_names: &'static [&'static str],
@@ -66,6 +70,13 @@ pub struct CraftApp {
 }
 
 impl CraftApp {
+    /// This app has a separate Nightly destination on every host, even where installation refuses.
+    /// Every official Craft App in the signed catalog uses the separate Nightly channel; community
+    /// apps and the launcher itself keep the ordinary version picker.
+    pub fn has_separate_nightly_channel(&self) -> bool {
+        self.kind == AppKind::Official && self.id != LAUNCHER_ID
+    }
+
     /// `ai.storyteller.<id>`: macOS bundle id, Flatpak id and Linux desktop-file id.
     pub fn bundle_id(&self) -> String {
         self.bundle.map_or_else(|| format!("ai.storyteller.{}", self.id), str::to_string)
@@ -150,6 +161,7 @@ const fn app(
         ink_light,
         ink_dark,
         repo,
+        former_repo: None,
         former_ids: &[],
         former_names: &[],
         mac_bundle_name: None,
@@ -212,27 +224,15 @@ pub const LAUNCHER_REPO: &str = "Aetherion-Nation-Builders/atelier-gate";
 /// The launcher's own asset stem.
 pub const LAUNCHER_ID: &str = "artcraft-launcher";
 
-/// An Atelier app's 128 px icon (PNG), in `assets/app-icons` (each Atelier app's own): the UI
-/// draws it, and the Linux install puts it in the desktop menu.
+include!(concat!(env!("OUT_DIR"), "/app_icons.rs"));
+
+/// An Atelier app's 128 px icon (PNG), from `assets/app-icons` (each Atelier app's own, compiled
+/// in by `build.rs`): the UI draws it, and the Linux install puts it in the desktop menu.
 pub fn app_icon_png(id: &str) -> Option<&'static [u8]> {
     if let Some(icon) = crate::hosted_catalog::icon(id) {
         return Some(icon);
     }
-    Some(match id {
-        "photocraft" => include_bytes!("../../../assets/app-icons/photocraft.png"),
-        "vectorcraft" => include_bytes!("../../../assets/app-icons/vectorcraft.png"),
-        "filmcraft" => include_bytes!("../../../assets/app-icons/filmcraft.png"),
-        "lightcraft" => include_bytes!("../../../assets/app-icons/lightcraft.png"),
-        "pdfcraft" => include_bytes!("../../../assets/app-icons/pdfcraft.png"),
-        "effectcraft" => include_bytes!("../../../assets/app-icons/effectcraft.png"),
-        "designcraft" => include_bytes!("../../../assets/app-icons/designcraft.png"),
-        "wordcraft" => include_bytes!("../../../assets/app-icons/wordcraft.png"),
-        "deckcraft" => include_bytes!("../../../assets/app-icons/deckcraft.png"),
-        "gridcraft" => include_bytes!("../../../assets/app-icons/gridcraft.png"),
-        "cadcraft" => include_bytes!("../../../assets/app-icons/cadcraft.png"),
-        "soundcraft" => include_bytes!("../../../assets/app-icons/soundcraft.png"),
-        _ => return None,
-    })
+    bundled_app_icon_png(id)
 }
 
 #[cfg(test)]
@@ -273,6 +273,17 @@ mod tests {
             assert_eq!(a.website(), format!("{WEBSITE_URL}/atelier/{}", a.name.to_lowercase()));
         }
         assert_eq!(LAUNCHER.repo, LAUNCHER_REPO);
+    }
+
+    /// Every official app uses the separate Nightly channel, the launcher itself never does. (Gate:
+    /// upstream also checks `craft-nightly-registry/v1`, which names storytold's repos, not the
+    /// Nation's; no Atelier app is in it.)
+    #[test]
+    fn separate_nightly_channel_follows_official_apps() {
+        for app in &SUITE {
+            assert_eq!(app.has_separate_nightly_channel(), app.kind == AppKind::Official, "{}", app.id);
+        }
+        assert!(!LAUNCHER.has_separate_nightly_channel());
     }
 
     #[test]
