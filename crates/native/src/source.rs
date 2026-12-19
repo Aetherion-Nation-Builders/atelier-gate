@@ -934,7 +934,7 @@ mod tests {
         // Main kept a third-party app's saved Nightly as an ordinary answer; no app is offered a
         // Nightly on its ordinary track now, so the same cache is neither served nor replayable.
         for id in ["solidcraft", "filmcraft"] {
-            let repo = artcraft_launcher_core::CraftApp::by_id(id).unwrap().repo;
+            let repo = artcraft_launcher_core::upstream_apps::any(id).unwrap().repo;
             let (_temp, source, _release) = shared_selection_saved_source(repo, "v1.0.0-dev.nightly.1");
             assert_eq!(source.cached(&q(repo), true), None, "{id}: a Nightly is not an ordinary answer");
             let mut sent_etag = Some("not called".to_string());
@@ -1016,7 +1016,7 @@ mod tests {
         // PhotoCraft has its own channel and solidcraft does not; since no app offers a Nightly on
         // its ordinary track, both must look past a page of them rather than cache "no release".
         for id in ["solidcraft", "filmcraft"] {
-            let repo = artcraft_launcher_core::CraftApp::by_id(id).unwrap().repo;
+            let repo = artcraft_launcher_core::upstream_apps::any(id).unwrap().repo;
             let (_temp, source) = fresh_source();
             let mut asked = 0;
             let answer = source
@@ -1086,14 +1086,14 @@ mod tests {
 
     #[test]
     fn a_feed_repo_rename_keeps_photocraft_nightlies_out_of_the_ordinary_lookup_and_cache() {
-        // benandez's case: the unsigned feed renames storytold/photocraft; the policy follows the app.
+        // benandez's case: the unsigned feed renames the app's repo; the policy follows the app.
         let app = artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
         let feed = artcraft_launcher_core::feed::Feed::parse(
-            r#"{"repo_renames":[{"old_name":"storytold/photocraft","new_name":"storytold/photocraft-studio"}]}"#,
+            r#"{"repo_renames":[{"old_name":"Aetherion-Nation-Builders/atelier-pigment","new_name":"Aetherion-Nation-Builders/atelier-pigment-studio"}]}"#,
         )
         .unwrap();
         let renamed = ReleaseQuery::for_app(app, feed.repo_for(app));
-        assert_eq!(renamed.repo, "storytold/photocraft-studio");
+        assert_eq!(renamed.repo, "Aetherion-Nation-Builders/atelier-pigment-studio");
         let (_temp, source, _) = shared_selection_saved_source(&renamed.repo, "v1.0.0-dev.nightly.1");
         assert!(source.cached(&renamed, true).is_none(), "a saved nightly under the renamed repo is not replayed");
         let mut sent_etag = Some("not asked".to_string());

@@ -39,7 +39,7 @@ impl ReleaseSource for Published {
 fn shared_selection_legacy_native_follow_and_pin_keep_main_tag_checksums_and_publication_order() {
     // Apps without their own Nightly channel keep main's publication-time ordering.
     for id in ["solidcraft", "mailcraft"] {
-        let app = CraftApp::by_id(id).unwrap();
+        let app = artcraft_launcher_core::upstream_apps::any(id).unwrap();
         assert!(!app.has_separate_nightly_channel(), "{id} must stay an app without its own Nightly channel here");
         for prefix in ["v1.0.0-dev.nightly.1", "v1.0.0-nightly.1"] {
             let mut older = representative(app, prefix, 200);
@@ -72,7 +72,7 @@ fn shared_selection_ordinary_install_plans_refuse_a_nightly_on_stable_for_every_
     let platform = Platform { os: Os::Windows, arch: Arch::X64 };
     let system = install::SystemKinds { available: vec![PackageKind::PortableZip], can_pacman: false };
     for id in ["solidcraft", "filmcraft", "photocraft"] {
-        let app = CraftApp::by_id(id).unwrap();
+        let app = artcraft_launcher_core::upstream_apps::any(id).unwrap();
         let release = representative(app, "v1.0.0-dev.nightly.1", 200);
         for track in [VersionTrack::Nightly, VersionTrack::Pinned(release.tag.clone()), VersionTrack::Stable] {
             let mut options = BackendOptions { prereleases: true, kinds: vec![PackageKind::PortableZip], ..Default::default() };
@@ -161,9 +161,9 @@ fn shared_selection_unsafe_root_remains_visible_but_never_adopts_or_mutates_alia
 
 #[test]
 fn shared_selection_a_feed_repo_rename_keeps_the_apps_separate_channel_policy() {
-    let feed = Feed::parse(r#"{"repo_renames":[{"old_name":"storytold/photocraft","new_name":"storytold/photocraft-studio"}]}"#).unwrap();
+    let feed = Feed::parse(r#"{"repo_renames":[{"old_name":"Aetherion-Nation-Builders/atelier-pigment","new_name":"Aetherion-Nation-Builders/atelier-pigment-studio"}]}"#).unwrap();
     let photo = release_query(Some(&feed), CraftApp::by_id("photocraft").unwrap());
-    assert_eq!(photo.repo, "storytold/photocraft-studio");
+    assert_eq!(photo.repo, "Aetherion-Nation-Builders/atelier-pigment-studio");
     assert!(photo.separate_nightly, "the policy follows the app, not the renamed repo string");
     assert!(!release_query(Some(&feed), &artcraft_launcher_core::upstream_apps::SOLIDCRAFT).separate_nightly);
 }

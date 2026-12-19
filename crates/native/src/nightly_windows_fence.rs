@@ -169,23 +169,23 @@ mod tests {
         let local = Path::new("local");
         let photo = windows_stable_paths(adapter("photocraft"), appdata, local);
         for expected in [
-            appdata.join("PhotoCraft"),
+            appdata.join("Pigment"),
             appdata.join("photocraft"),
-            local.join("PhotoCraft"),
+            local.join("Pigment"),
             local.join("photocraft"),
-            local.join("Programs").join("ArtCraft").join("PhotoCraft"),
+            local.join("Programs").join("ArtCraft").join("Pigment"),
         ] {
             assert!(photo.contains(&expected), "{}", expected.display());
         }
         assert_eq!(photo.len(), 5);
-        // Another app is fenced by its own names, never PhotoCraft's.
+        // Another app is fenced by its own names, never Pigment's.
         let cad = windows_stable_paths(adapter("cadcraft"), appdata, local);
         for expected in
-            [appdata.join("CADCraft"), appdata.join("cadcraft"), local.join("CADCraft"), local.join("Programs").join("ArtCraft").join("CADCraft")]
+            [appdata.join("Blueprint"), appdata.join("cadcraft"), local.join("Blueprint"), local.join("Programs").join("ArtCraft").join("Blueprint")]
         {
             assert!(cad.contains(&expected), "{}", expected.display());
         }
-        assert!(!cad.contains(&appdata.join("PhotoCraft")) && !cad.contains(&local.join("PhotoCraft")));
+        assert!(!cad.contains(&appdata.join("Pigment")) && !cad.contains(&local.join("Pigment")));
     }
 
     /// A Nightly folder inside, above or equal to a stable folder is refused; one beside them
@@ -201,8 +201,8 @@ mod tests {
         for nightly in [
             appdata.join("cadcraft").join("pre-release"),
             appdata.join("cadcraft"),
-            appdata.join("CADCraft").join("pre-release"),
-            local.join("Programs").join("ArtCraft").join("CADCraft").join("program"),
+            appdata.join("Blueprint").join("pre-release"),
+            local.join("Programs").join("ArtCraft").join("Blueprint").join("program"),
             appdata.clone(),
         ] {
             assert!(disjoint(std::slice::from_ref(&nightly), &protected, true).is_err(), "{}", nightly.display());

@@ -46,7 +46,7 @@ fn the_app_list_has_every_app_with_a_cli_started_as_plain_mcp() {
         .filter_map(|id| native_entry(app(id), &detected_copy(&cli(id), InstallSource::Msi)))
         .collect();
     assert_eq!(apps.len(), 2, "apps without a CLI are left out");
-    assert_eq!((apps[0].id.as_str(), apps[0].name.as_str()), ("photocraft", "PhotoCraft"));
+    assert_eq!((apps[0].id.as_str(), apps[0].name.as_str()), ("photocraft", "Pigment"));
     assert_eq!(apps[0].command, cli("photocraft-cli.exe"));
     // Every app's plain `mcp` works in its open window when it may: no per-app arguments.
     assert!(apps.iter().all(|a| a.args == ["mcp"]), "{apps:?}");

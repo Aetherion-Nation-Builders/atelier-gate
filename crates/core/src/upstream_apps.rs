@@ -77,3 +77,13 @@ pub const CRAFT_ANYTHING: CraftApp = CraftApp {
     mac_team: Some(ARTCRAFT_TEAM_ID),
     mac_bundle_name: Some("Craft Anything"),
 };
+
+/// An app by id: Gate's own catalog first, then the three upstream apps above.
+pub fn any(id: &str) -> Option<&'static CraftApp> {
+    CraftApp::by_id(id).or(match id {
+        "solidcraft" => Some(&SOLIDCRAFT),
+        "mailcraft" => Some(&MAILCRAFT),
+        "craft-anything" => Some(&CRAFT_ANYTHING),
+        _ => None,
+    })
+}
