@@ -1615,6 +1615,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn off_keeps_installed_copies_but_rejects_new_install_and_update_commands() {
         let sent = Rc::new(RefCell::new(Vec::new()));
         let mut state = NightlyState::new(Some(Box::new(Recorder(sent.clone()))), None);
@@ -1784,6 +1785,7 @@ mod discovery_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn switching_off_keeps_retained_copy_management_without_granting_consent() {
         let mut state = NightlyState::new(None, None);
         let copy = artcraft_launcher_core::Installed {
@@ -2003,6 +2005,7 @@ mod layout_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn toolbar_keeps_sort_left_and_actions_right_without_a_title_at_any_width() {
         for width in [1120.0, 432.0] {
             let harness = page(width);
@@ -2052,6 +2055,7 @@ mod layout_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn build_line_shows_the_short_build_inside_the_card_and_the_exact_version_on_hover() {
         let mut harness = page(432.0);
         let line = harness.get_by_label_contains("Build ace4bfc");
@@ -2065,6 +2069,7 @@ mod layout_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn build_line_shows_the_exact_version_on_keyboard_focus() {
         let mut harness = page(432.0);
         assert!(harness.query_by_label_contains(VERSION).is_none());
@@ -2074,6 +2079,7 @@ mod layout_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn toolbar_reaches_nightly_settings_by_keyboard_where_the_channel_turns_off() {
         let mut harness = page(1180.0);
         harness.get_by_label("Nightly settings").focus();
@@ -2092,6 +2098,7 @@ mod layout_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn a_table_column_sort_from_apps_reads_as_name_order_on_nightly() {
         let mut harness = page(1180.0);
         let settings = &mut harness.state_mut().as_mut().unwrap().settings;
@@ -2102,6 +2109,7 @@ mod layout_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn the_build_line_leaves_out_the_apps_download_total() {
         let mut harness = page(1180.0);
         harness.state_mut().as_mut().unwrap().entries.iter_mut().find(|e| e.app.id == "photocraft").unwrap().downloads = Some(1_250_000);
@@ -2115,6 +2123,7 @@ mod layout_tests {
 mod status_tests {
     use super::*;
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn review_cached_catalog_install_action_expires_without_another_backend_event() {
         use egui_kittest::Harness;
         use egui_kittest::kittest::{NodeT, Queryable};
@@ -2182,6 +2191,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn review_followup_build_wait_restores_install_at_its_deadline_without_another_event() {
         use egui_kittest::Harness;
         use egui_kittest::kittest::Queryable;
@@ -2286,6 +2296,7 @@ mod status_tests {
         }
     }
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn review_probe_nightly_jobs_block_quit_before_progress_through_off_until_terminal() {
         let fake = FakeBackend::default();
         let stable = FakeBackend::default();
@@ -2359,6 +2370,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn review_build_verification_wait_does_not_pause_scheduled_catalog_or_other_apps() {
         let fake = FakeBackend::default();
         fake.now.set(5000);
@@ -2390,6 +2402,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn review_followup_expired_offer_asks_for_one_revalidation_before_the_hourly_gate() {
         let fake = FakeBackend::default();
         fake.now.set(5000);
@@ -2486,6 +2499,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn a_hold_left_by_a_partly_refused_sweep_is_waited_out_and_then_asks_for_the_deferred_app() {
         // One sweep: PhotoCraft's Nightly verified, then the launcher's budget refused the rest, so
         // the backend deferred FilmCraft (its attempt time is put back, which is what makes it due
@@ -2613,6 +2627,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn persisted_attempt_controls_hourly_boundary_independently_of_stable_and_clock_rollback() {
         for check_every in [crate::settings::CheckEvery::Hour, crate::settings::CheckEvery::Day, crate::settings::CheckEvery::Never] {
             let fake = FakeBackend::default();
@@ -2657,6 +2672,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn server_backoff_defers_due_automatic_requests() {
         let fake = FakeBackend::default();
         let retry = 1000 + 8 * 60 * 60;
@@ -2672,6 +2688,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn scheduling_recovery_exposes_checked_time_without_hiding_a_storage_refusal() {
         let fake = FakeBackend::default();
         let now = 1000;
@@ -2720,6 +2737,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn check_status_uses_check_time_when_not_listed_apps_anchor_verified_at_to_catalog_age() {
         let fake = FakeBackend::default();
         let published_at = 1_000;
@@ -2929,6 +2947,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn off_ignores_in_flight_discoveries_and_blocks_all_remote_actions() {
         let fake = FakeBackend::default();
         fake.now.set(1000);
@@ -2956,6 +2975,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn expanded_diagnostics_keep_distinct_times_and_bounded_failure() {
         use egui_kittest::Harness;
         use egui_kittest::kittest::Queryable;
@@ -3167,6 +3187,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn an_empty_nightly_page_explains_a_failed_check_and_can_retry() {
         let sent: Commands = Rc::default();
         let card = Card {
@@ -3188,6 +3209,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn a_narrow_table_row_keeps_its_actions_inside_the_row() {
         // Update and Open beside the identity need more room than a narrow row has (the web build
         // and the preview go below the desktop's minimum width); they drop below it instead.
@@ -3260,6 +3282,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn a_narrow_table_shows_one_heading_and_a_wide_one_all_three() {
         let table = |width: f32| {
             let card = Card { installed: Some(Some(OLDER)), installable: Some(true), ..current() };
@@ -3277,6 +3300,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn review_followup_card_install_names_the_build_it_shows() {
         for (installed, label) in [(None, "Install"), (Some(Some(OLDER)), "Update")] {
             let sent: Commands = Rc::default();
@@ -3295,6 +3319,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn review_verification_wait_keeps_manual_catalog_check_enabled_and_install_blocked() {
         let sent: Commands = Rc::default();
         let card = Card {
@@ -3323,6 +3348,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn install_action_distinguishes_current_new_older_blocked_and_unknown_copies() {
         let mut stale_cache = current();
         if let Some(LatestRelease::Found(release)) = &mut stale_cache.latest {
@@ -3384,6 +3410,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn stale_installed_and_first_time_cards_offer_recovery_not_installation() {
         for installed in [Some(Some(CURRENT)), None] {
             let card = Card {
@@ -3419,6 +3446,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn same_day_installed_and_available_ids_are_distinct_and_off_hides_the_offer() {
         let card = Card { installed: Some(Some(EARLIER_SAME_DAY)), installable: Some(true), ..current() };
         let sent = Rc::new(RefCell::new(Vec::new()));
@@ -3452,6 +3480,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn channel_check_time_requires_current_results_not_just_saved_timestamps() {
         let mut harness = page(560.0, ThemeChoice::Dark, current(), Rc::default());
         assert!(harness.query_by_label("Some apps still need to be checked.").is_none());
@@ -3524,6 +3553,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn check_details_suppress_a_storage_reason_only_for_its_own_app() {
         let mut harness = page(1120.0, ThemeChoice::Dark, current(), Rc::default());
         let why = "The profile folder contains an alias.";
@@ -3642,6 +3672,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn footer_check_details_fit_a_short_window_and_do_not_return_after_leaving() {
         use egui::accesskit::Role;
         let mut harness = page(432.0, ThemeChoice::Dark, current(), Rc::default());
@@ -3691,6 +3722,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn card_buttons_fill_the_action_row_under_the_build_line() {
         // A first install, as on an Apps card (Jeremy, 05/12): the build line is on the
         // publisher's line, and Install fills the action row under it.
@@ -3731,6 +3763,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn every_card_in_a_row_puts_its_footer_at_the_same_height() {
         // Taglines of one and two lines, and a badge, sit side by side; their footers still line up.
         let card = Card { installed: None, installable: Some(true), ..current() };
@@ -3763,6 +3796,7 @@ mod polish_tests {
     /// In a narrow window the toolbar takes a second row, so no control is cut off or drawn over
     /// another, with Update all shown or not. A wide window keeps the one row.
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn the_toolbar_takes_a_second_row_where_one_is_too_narrow() {
         let update = || Card { installed: Some(Some(OLDER)), installable: Some(true), ..current() };
         let controls = |harness: &Harness<'static, Option<LauncherUi>>| {
@@ -3794,6 +3828,7 @@ mod polish_tests {
     /// A "Nightly only" card's header stays on one line, so the publisher's line under it never
     /// reaches the buttons, on the smallest card in a narrow window too.
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn a_nightly_only_cards_header_keeps_the_publisher_line_clear_of_the_buttons() {
         let mut harness = page(320.0, ThemeChoice::Dark, current(), Rc::default());
         {
@@ -3888,6 +3923,7 @@ mod polish_tests {
     /// Update all, joined to refresh as on Apps, starts one install per installed copy with a
     /// newer build, each bound to the build its card shows. A copy that is current offers none.
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn update_all_installs_the_newer_build_of_each_installed_copy() {
         let sent: Commands = Rc::default();
         let harness = page(1180.0, ThemeChoice::Dark, current(), sent.clone());
@@ -3908,6 +3944,7 @@ mod polish_tests {
     /// Every Nightly card has the menu, so a card with no copy installed is a focus stop too: its
     /// menu holds the links, and no Uninstall.
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn a_card_with_nothing_installed_still_has_a_menu_with_its_links() {
         let card = Card { installed: None, installable: Some(true), ..current() };
         let mut harness = page(1180.0, ThemeChoice::Dark, card, Rc::default());
@@ -3921,6 +3958,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn card_keeps_show_in_folder_and_uninstall_in_its_context_menu() {
         let sent: Commands = Rc::default();
         let mut harness = page(1180.0, ThemeChoice::Light, current(), sent.clone());
@@ -3955,6 +3993,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn uninstall_modal_keeps_safe_keyboard_confirmation_and_responsive_layout() {
         for theme in [ThemeChoice::Light, ThemeChoice::Dark] {
             for width in [560.0, 1180.0] {
@@ -4007,6 +4046,7 @@ mod polish_tests {
         }
     }
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn shared_selection_pre_release_destination_lists_every_explicit_channel_app_on_every_host() {
         for os in [artcraft_launcher_core::Os::Windows, artcraft_launcher_core::Os::Linux, artcraft_launcher_core::Os::MacOs] {
             let state = NightlyState::new(None, Some(Platform { os, arch: artcraft_launcher_core::Arch::X64 }));
@@ -4020,6 +4060,7 @@ mod polish_tests {
         }
     }
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn a_running_install_shows_its_progress_instead_of_the_install_action() {
         let sent: Commands = Rc::default();
         let card = Card { installed: None, installable: Some(true), ..current() };
@@ -4195,6 +4236,7 @@ mod trust_gate_tests {
     /// downloads a build only to have the signature check refuse it. Copies already installed
     /// stay manageable.
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn unconfigured_trust_offers_no_discovery_or_install_but_keeps_management() {
         let (mut state, sent, events) = context(false);
         let settings = Settings { nightly_enabled: true, ..Default::default() };
@@ -4235,6 +4277,7 @@ mod trust_gate_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn configured_trust_discovers_and_installs_with_consent() {
         let (mut state, sent, events) = context(true);
         let settings = Settings { nightly_enabled: true, ..Default::default() };
@@ -4474,6 +4517,7 @@ mod auto_update_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn installed_nightly_auto_updates_once_per_tag_and_queues_newer_tags() {
         let mut f = setup(true, true);
         f.events.borrow_mut().extend(offer_events(Some(OLD_TAG), NEW_TAG));
@@ -4518,6 +4562,7 @@ mod auto_update_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn installed_nightly_waits_until_verification_hold_expires_without_an_event() {
         let mut f = setup(true, true);
         f.events.borrow_mut().extend(offer_events(Some(OLD_TAG), NEW_TAG));
@@ -4688,6 +4733,7 @@ mod native_bridge_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn review_followup_real_native_retry_after_holds_install_until_its_deadline_without_a_refresh() {
         let mut b = bridge("retry-after", &Scenario { retry_after: 600, ..Default::default() });
         b.harness.get_by_label("Install").focus();

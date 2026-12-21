@@ -672,6 +672,7 @@ mod tests {
     use artcraft_launcher_core::release::ordinary_track_allowed;
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn old_nightly_and_pinned_nightly_settings_cannot_redirect_separately_channelled_stable_updaters() {
         let photo = CraftApp::by_id("photocraft").unwrap();
         let legacy = &artcraft_launcher_core::upstream_apps::SOLIDCRAFT;

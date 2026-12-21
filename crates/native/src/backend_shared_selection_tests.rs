@@ -126,6 +126,7 @@ fn shared_selection_mac_admission_follows_the_pinned_nightly_signing_team() {
 
 #[cfg(unix)]
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn shared_selection_unsafe_root_remains_visible_but_never_adopts_or_mutates_aliased_storage() {
     use std::os::unix::fs::symlink;
     let temp = tempfile::tempdir().unwrap();

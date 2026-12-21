@@ -7405,7 +7405,7 @@ fn search_shortcut_refocuses_the_field_after_arrow_navigation() {
     field.type_text("x");
     h.run_steps(3);
     let field = h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps");
-    assert_eq!(field.accesskit_node().value().as_deref(), Some("craftx"));
+    assert_eq!(field.accesskit_node().value().as_deref(), Some("ex"));
 }
 
 /// Tab from the last search result moves focus out of the search and closes the results.
@@ -8587,13 +8587,13 @@ fn apps_cards_not_installed_show_a_download_total_once_the_backend_sends_one() {
     with_counts.push(Event::DownloadCount { app: "photocraft".into(), total: 2_750_000 });
     with_counts.push(Event::DownloadCount { app: "cadcraft".into(), total: 48_213 });
     with_counts.push(Event::DownloadCount { app: "vectorcraft".into(), total: 1 });
-    with_counts.push(Event::DownloadCount { app: "deckcraft".into(), total: 3_400 });
+    with_counts.push(Event::DownloadCount { app: "designcraft".into(), total: 3_400 });
     let (mut harness, _) = harness_with(with_counts, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
     harness.run_steps(4);
     // Cards not installed show the total on their footer line; PhotoCraft is installed, so it doesn't.
     harness.get_by_label_contains("48k downloads");
     harness.get_by_label_contains("1 download");
-    harness.get_by_label_contains("3.4k downloads"); // Atelier Gate: Podium, not installed (Gate lists no community apps).
+    harness.get_by_label_contains("3.4k downloads"); // Atelier Gate: Press, not installed (Gate lists no community apps).
     assert!(harness.query_by_label_contains("1 downloads").is_none(), "one download reads in the singular");
     assert!(harness.query_by_label_contains("M downloads").is_none(), "an installed app's card leaves the total out");
     // The total sits on the footer line beside Install, below the publisher line.

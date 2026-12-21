@@ -84,6 +84,7 @@ fn an_older_complete_response_does_not_implicitly_regress_the_verified_selection
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn actual_backend_fresh_off_schedules_nothing_and_later_off_cancels_queued_sweep() {
     let (_temp, shared, paths, platform) = fixture();
     shared.options.lock().unwrap().nightly_enabled = false;
@@ -401,6 +402,7 @@ fn real_sweep_lists_catalog_even_when_the_github_budget_is_spent() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn unavailable_https_keeps_unstarted_apps_due() {
     let (_temp, shared, paths, platform) = fixture();
     let backend = NativeBackend {
@@ -543,6 +545,7 @@ fn completed_catalog_activation(backend: &NativeBackend, now: i64) {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn scheduling_write_failure_clears_only_after_a_confirmed_write() {
     let (_temp, shared, paths, platform) = fixture();
     let now = crate::now();
@@ -568,6 +571,7 @@ fn scheduling_write_failure_clears_only_after_a_confirmed_write() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn scheduling_load_failure_is_not_cleared_by_an_absent_file() {
     let (_temp, shared, paths, platform) = fixture();
     let now = crate::now();
@@ -640,6 +644,7 @@ fn failed_open_completion_is_queued_before_same_app_uninstall_can_start() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn replay_samples_after_the_state_lock_and_rejects_real_clock_rollback() {
     let (_temp, shared, paths, platform) = fixture();
     let request_at = 1000;
@@ -931,6 +936,7 @@ fn deferred_save_recovery_republishes_eligibility_even_when_the_next_check_is_co
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn later_result_save_clears_the_diagnostic_from_a_coalesced_failed_save() {
     let (_temp, shared, paths, platform) = fixture();
     let now = crate::now();
@@ -957,6 +963,7 @@ fn later_result_save_clears_the_diagnostic_from_a_coalesced_failed_save() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn an_older_scheduling_failure_cannot_overwrite_a_later_confirmed_save() {
     for failed_prepare in [true, false] {
         let (_temp, shared, paths, platform) = fixture();

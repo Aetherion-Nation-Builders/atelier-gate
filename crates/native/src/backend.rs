@@ -5807,6 +5807,7 @@ prerelease = true
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn stable_install_plan_rejects_nightly_even_if_old_settings_pinned_it() {
         let app = CraftApp::by_id(APP).unwrap();
         let mut release = stable("0.6.0-nightly.20261120");

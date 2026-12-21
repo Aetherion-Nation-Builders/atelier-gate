@@ -87,6 +87,7 @@ fn retry_removal(paths: &Paths) {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_probe_abrupt_replace_can_restart_with_old_record() {
     if isolated_probe("review_probe_abrupt_replace_can_restart_with_old_record") {
         return;
@@ -258,6 +259,7 @@ fn pending_preparations(paths: &Paths) -> usize {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_probe_preplan_interruptions_keep_one_preparation_and_restart() {
     if isolated_probe("review_probe_preplan_interruptions_keep_one_preparation_and_restart") {
         return;
@@ -291,6 +293,7 @@ fn review_probe_preplan_interruptions_keep_one_preparation_and_restart() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_probe_after_commit_and_cleanup_exit_keep_committed_authority() {
     if isolated_probe("review_probe_after_commit_and_cleanup_exit_keep_committed_authority") {
         return;
@@ -331,6 +334,7 @@ fn review_probe_after_commit_and_cleanup_exit_keep_committed_authority() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_probe_uninstall_exit_after_commit_keeps_uninstalled_state() {
     if isolated_probe("review_probe_uninstall_exit_after_commit_keeps_uninstalled_state") {
         return;
@@ -359,6 +363,7 @@ fn review_probe_uninstall_exit_after_commit_keeps_uninstalled_state() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_probe_preexisting_backend_reloads_new_record_and_preserves_other_apps() {
     if isolated_probe("review_probe_preexisting_backend_reloads_new_record_and_preserves_other_apps") {
         return;
@@ -456,6 +461,7 @@ fn review_probe_open_dispatch_admits_without_waiting_for_storage_or_download_que
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_probe_obsolete_detection_does_not_overwrite_worker_commit() {
     if isolated_probe("review_probe_obsolete_detection_does_not_overwrite_worker_commit") {
         return;
@@ -732,6 +738,7 @@ fn review_probe_unjournaled_metadata_orphan_refuses_before_program_mutation() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_lifecycle_real_detector_cannot_hide_same_record_restored_by_failed_removal() {
     const TEST: &str = "review_lifecycle_real_detector_cannot_hide_same_record_restored_by_failed_removal";
     if isolated_probe(TEST) {
@@ -794,6 +801,7 @@ fn review_lifecycle_real_detector_cannot_hide_same_record_restored_by_failed_rem
 /// Startup recovery covers every app with its own channel: an unreadable record is reported
 /// once per app, under that app's own name, not as one PhotoCraft notice.
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_startup_refresh_reports_each_apps_own_failure() {
     let temp = tempfile::tempdir().unwrap();
     let paths = paths(temp.path());
@@ -824,6 +832,7 @@ fn review_startup_refresh_reports_each_apps_own_failure() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_unreadable_manifest_keeps_the_last_known_copy_instead_of_publishing_none() {
     const TEST: &str = "review_unreadable_manifest_keeps_the_last_known_copy_instead_of_publishing_none";
     if isolated_probe(TEST) {
