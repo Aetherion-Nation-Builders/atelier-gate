@@ -541,6 +541,7 @@ fn review_inflight_format_change_during_descriptor_response_cannot_invalidate_th
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_cached_newer_listing_is_visible_but_cannot_borrow_an_older_records_eligibility() {
     let (_temp, backend, requests) = setup();
     selection(&backend, 20);
@@ -651,6 +652,7 @@ fn review_descriptor_deadline_does_not_block_artcraft_refresh_or_get_cleared_by_
 
 #[cfg(unix)]
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_failed_startup_save_does_not_consume_activation_revalidation() {
     let (temp, mut backend, _) = setup();
     selection(&backend, 20);
@@ -754,6 +756,7 @@ fn review_legacy_migration_preserves_the_independent_persisted_artcraft_throttle
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_cached_catalog_status_and_admission_share_the_source_expiry_without_an_eager_token() {
     let (_temp, backend, requests) = setup();
     selection(&backend, 20);
@@ -792,6 +795,7 @@ fn review_cached_catalog_status_and_admission_share_the_source_expiry_without_an
 }
 
 #[test]
+#[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
 fn review_integration_activation_replay_keeps_a_conflicting_cached_listing_visible_until_reconciled() {
     for has_listing in [false, true] {
         let (_temp, mut backend, requests) = setup();

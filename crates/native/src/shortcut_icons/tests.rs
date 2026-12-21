@@ -83,7 +83,7 @@ mod windows {
 
     impl Fixture {
         fn shortcut(&self) -> PathBuf {
-            self.desktop.join("PhotoCraft.lnk")
+            self.desktop.join("Pigment.lnk") // Atelier Gate: named after the Atelier app (`app.name`).
         }
         /// The person's own folders, then the shared ones.
         fn folders(&self) -> (Folders, Folders) {
@@ -240,7 +240,7 @@ mod windows {
         assert_eq!(apply_in(&own, &shared, app, &f.exe, &f.icon, &f.backups), Ok(Outcome::NoneFound));
 
         crate::process::create_desktop_shortcut_in(&f.shared, app.name, &f.exe).unwrap();
-        let shared_before = std::fs::read(f.shared.join("PhotoCraft.lnk")).unwrap();
+        let shared_before = std::fs::read(f.shared.join("Pigment.lnk")).unwrap();
         // Named after the app, but it opens something else.
         let other = f.exe.with_file_name("other.exe");
         std::fs::write(&other, b"MZ").unwrap();
@@ -248,7 +248,7 @@ mod windows {
         let foreign_before = std::fs::read(f.shortcut()).unwrap();
 
         assert_eq!(apply_in(&own, &shared, app, &f.exe, &f.icon, &f.backups), Ok(Outcome::Shared));
-        assert_eq!(std::fs::read(f.shared.join("PhotoCraft.lnk")).unwrap(), shared_before);
+        assert_eq!(std::fs::read(f.shared.join("Pigment.lnk")).unwrap(), shared_before);
         assert_eq!(std::fs::read(f.shortcut()).unwrap(), foreign_before);
     }
 }
