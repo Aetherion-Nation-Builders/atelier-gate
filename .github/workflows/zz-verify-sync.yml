@@ -1,0 +1,17 @@
+# Throwaway: lists every failing test of the upstream sync in one run (never merged).
+name: zz verify sync
+on:
+  push:
+    branches: ["verify/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: storytold/craft-common-actions/.github/workflows/gate.yml@main
+    with:
+      os: '["ubuntu-24.04"]'
+      craft-fonts-ref: ""
+      tools: ""
+      packages: libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+      command: |
+        cargo test --workspace --locked --no-fail-fast
