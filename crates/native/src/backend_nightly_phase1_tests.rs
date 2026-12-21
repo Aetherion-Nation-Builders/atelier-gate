@@ -26,6 +26,7 @@ fn complete(shared: &Shared, paths: &Paths, platform: Platform, run: u64) {
 }
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))] // A Nightly install plan is staged only there.
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn selection_ui_and_install_gate_agree_and_failed_refresh_retains_stale_success() {
     let (_temp, shared, paths, platform) = fixture();
     complete(&shared, &paths, platform, 20);
@@ -50,6 +51,7 @@ fn selection_ui_and_install_gate_agree_and_failed_refresh_retains_stale_success(
     assert_eq!(installable_event(app(), &shared, Some(platform), None), Some(Event::Installable { app: "photocraft".into(), installable: false }));
 }
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn later_off_and_off_then_on_drop_older_generation_without_promoting_or_advancing_success() {
     let (_temp, shared, paths, platform) = fixture();
     complete(&shared, &paths, platform, 20);
@@ -67,6 +69,7 @@ fn later_off_and_off_then_on_drop_older_generation_without_promoting_or_advancin
     assert!(nightly_install_plan(app(), &shared, &paths, Some(platform)).is_err());
 }
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn an_older_complete_response_does_not_implicitly_regress_the_verified_selection() {
     let (_temp, shared, paths, platform) = fixture();
     complete(&shared, &paths, platform, 20);
@@ -123,6 +126,7 @@ fn actual_backend_fresh_off_schedules_nothing_and_later_off_cancels_queued_sweep
 
 #[cfg(unix)]
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn failed_attempt_metadata_write_refreshes_stale_ui_state_without_spawning_or_changing_stable_data() {
     let (temp, shared, paths, platform) = fixture();
     complete(&shared, &paths, platform, 20);
@@ -165,6 +169,7 @@ fn failed_attempt_metadata_write_refreshes_stale_ui_state_without_spawning_or_ch
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn failed_result_save_retains_maximum_known_retry_and_flushes_it_before_admission() {
     let (temp, shared, paths, platform) = fixture();
     complete(&shared, &paths, platform, 20);
@@ -230,6 +235,7 @@ fn failed_result_save_retains_maximum_known_retry_and_flushes_it_before_admissio
 
 #[cfg(unix)]
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn unreadable_existing_metadata_blocks_restart_without_replacement_until_valid_reload() {
     use std::os::unix::fs::{MetadataExt, PermissionsExt};
     let (_temp, original, paths, platform) = fixture();
@@ -287,6 +293,7 @@ fn unreadable_existing_metadata_blocks_restart_without_replacement_until_valid_r
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn catalog_verified_nightly_publishes_the_same_install_gate_with_feed_origin() {
     let (_temp, shared, paths, platform) = fixture();
     finish_nightly_result(app(), platform, 0, Outcome::Verified(Box::new(nightly_lookup::tests::verified(20))), Origin::ArtCraftApi, &shared, &paths);
@@ -300,6 +307,7 @@ fn catalog_verified_nightly_publishes_the_same_install_gate_with_feed_origin() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn nightly_catalog_fetches_one_signed_snapshot_and_reverifies_held_cache() {
     use artcraft_launcher_core::hosted_catalog::{BUILD_CATALOG_SIG, BUILD_CATALOG_TOML, CATALOG_URL, SIGNATURE_URL};
     let (_temp, _shared, paths, _) = fixture();
@@ -344,6 +352,7 @@ fn nightly_catalog_fetch_stops_before_signature_if_consent_is_withdrawn() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn real_sweep_lists_catalog_even_when_the_github_budget_is_spent() {
     let (_temp, shared, paths, platform) = fixture();
     let now = crate::now();
@@ -440,6 +449,7 @@ fn replay_fixture(paths: &Paths, shared: Arc<Shared>, platform: Platform, now: i
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn persisted_absence_replays_the_live_ui_contract_only_while_fresh_and_consented() {
     let (_temp, shared, paths, platform) = fixture();
     let now = crate::now();
@@ -651,6 +661,7 @@ fn replay_samples_after_the_state_lock_and_rejects_real_clock_rollback() {
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn deferred_sweep_restores_installability_without_bypassing_signed_source_or_format_eligibility() {
     for case in ["uninstalled", "older copy", "same copy", "no eager token", "missing listing", "unsupported format", "no build"] {
         let (_temp, shared, paths, platform) = fixture();
@@ -727,6 +738,7 @@ fn deferred_sweep_restores_installability_without_bypassing_signed_source_or_for
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn nightly_install_plan_and_planned_download_honor_settings_and_flatpak_first_default() {
     use serde_json::json;
     use sha2::{Digest, Sha256};
@@ -825,6 +837,7 @@ fn nightly_install_plan_and_planned_download_honor_settings_and_flatpak_first_de
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn nightly_cancel_without_active_job_discards_off_ui_thread_while_active_job_cancels_immediately() {
     let (_temp, shared, paths, platform) = fixture();
     complete(&shared, &paths, platform, 20);
@@ -870,6 +883,7 @@ fn nightly_cancel_without_active_job_discards_off_ui_thread_while_active_job_can
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn deferred_save_recovery_republishes_eligibility_even_when_the_next_check_is_coalesced() {
     for keep_listing in [true, false] {
         let (_temp, shared, paths, platform) = fixture();

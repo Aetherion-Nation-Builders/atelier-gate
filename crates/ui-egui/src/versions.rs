@@ -616,8 +616,10 @@ mod tests {
     #[test]
     fn shared_selection_legacy_picker_really_follows_and_pins_main_supported_nightlies() {
         use egui_kittest::kittest::Queryable;
-        // Apps without their own Nightly channel keep main's ordinary picker behaviour.
-        for id in ["solidcraft", "mailcraft"] {
+        // Apps without their own Nightly channel keep main's ordinary picker behaviour. (Gate:
+        // upstream's community apps here; every Atelier app is one, see
+        // `CraftApp::has_separate_nightly_channel`.)
+        for id in ["photocraft", "vectorcraft"] {
             assert!(!CraftApp::by_id(id).unwrap().has_separate_nightly_channel(), "{id} must stay an app without its own Nightly channel");
             let (mut harness, sent) = picker(id, VersionTrack::Stable);
             harness.get_by_value("v0.9.0 (latest release)").click();
@@ -641,6 +643,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "Atelier Gate: no Atelier app has upstream's separate Nightly channel (CraftApp::has_separate_nightly_channel)"]
     fn shared_selection_saved_photo_nightly_is_reconciled_before_the_ordinary_picker_draws() {
         use egui_kittest::kittest::Queryable;
         for saved in [VersionTrack::Nightly, VersionTrack::Pinned("v1.0.0-dev.nightly.1".into())] {

@@ -4840,6 +4840,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn signed_feed_round_trips_through_offline_cache_and_rejects_tampering() {
         use artcraft_launcher_core::hosted_catalog::{BUILD_CATALOG_SIG, BUILD_CATALOG_TOML, CATALOG_URL, SIGNATURE_URL};
         let (feed, mut saved) = signed_feed(CATALOG_URL, |url, _| match url {
@@ -5151,6 +5152,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn signed_channel_aware_plan_uses_rc_and_keeps_it_on_github_failure() {
         let photo = CraftApp::by_id("photocraft").unwrap();
         let catalog = Feed::parse_catalog_toml(
@@ -5488,6 +5490,7 @@ prerelease = true
     /// A whole check, not only `latest_for`, looks past the signed catalog saved on disk when the
     /// user pressed Refresh and GitHub names something newer (#91).
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn a_forced_sweep_looks_past_the_saved_signed_catalog() {
         use artcraft_launcher_core::hosted_catalog::{BUILD_CATALOG_SIG, BUILD_CATALOG_TOML};
         struct Ahead(AtomicUsize);

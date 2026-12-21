@@ -74,7 +74,9 @@ fn app_tiles<'a>(visible: &[&'a Listing]) -> Vec<AppTile<'a>> {
     let mut tiles: Vec<_> = artcraft_launcher_core::SUITE
         .iter()
         .filter_map(|app| {
-            let named = |host: &str| app.name.eq_ignore_ascii_case(host);
+            // Atelier Gate: listings name upstream's app (`PhotoCraft`, `photocraft`), which is
+            // the Atelier app's `upstream_name` and id, not its name (`Pigment`).
+            let named = |host: &str| [app.name, app.upstream_name, app.id].iter().any(|name| name.eq_ignore_ascii_case(host));
             let listed = visible.iter().flat_map(|item| &item.compatibility).map(|c| c.host.as_str()).find(|host| named(host))?;
             let count = visible.iter().filter(|item| item.compatibility.iter().any(|c| named(&c.host))).count();
             Some(AppTile { id: app.id, name: app.name, listed, count })
