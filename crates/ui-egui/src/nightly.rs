@@ -2032,6 +2032,7 @@ mod layout_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn opening_a_search_hit_leaves_the_nightly_page() {
         for width in [1300.0, 560.0] {
             let mut harness = page(width);
@@ -2411,6 +2412,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn failed_after_success_stops_spinner_without_advancing_verified_time_or_losing_selection() {
         let fake = FakeBackend::default();
         fake.now.set(100);
@@ -2822,6 +2824,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn failed_open_and_refused_request_do_not_clear_same_app_uninstall_progress() {
         let fake = FakeBackend::default();
         let mut state = NightlyState::new(Some(Box::new(fake.clone())), None);
@@ -2850,6 +2853,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn reveal_and_last_copy_removal_failures_toast_once_even_while_off() {
         use egui_kittest::Harness;
         use egui_kittest::kittest::Queryable;
@@ -2985,6 +2989,7 @@ mod status_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn indeterminate_uncatalogued_app_suppresses_toast_only_when_catalog_is_healthy_and_uninstalled() {
         const NO_CANDIDATE: &str = "The signed Developer Builds catalog is unavailable or has no current candidate. Refresh before installing; retained copies can still be opened.";
         let fake = FakeBackend::default();
@@ -3207,6 +3212,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn a_table_row_centres_its_icon_on_its_text_and_its_buttons() {
         // The icon was placed before the row knew how tall its text was, so it sat above the
         // middle of the name and tagline, and above the middle of the buttons.
@@ -3474,6 +3480,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn mixed_check_keeps_verified_install_available_while_failed_apps_wait() {
         let card = Card { installed: None, installable: Some(true), ..current() };
         let mut harness = page(1120.0, ThemeChoice::Dark, card, Rc::default());
@@ -3536,6 +3543,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn mixed_height_cards_share_grid_tracks_on_the_last_row() {
         // Wide enough for two Nightly columns at the shared `CatalogLayout::columns` minimum.
         let mut harness = page(960.0, ThemeChoice::Dark, current(), Rc::default());
@@ -3574,6 +3582,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn footer_check_details_can_scroll_without_reflowing_the_cards() {
         use egui::accesskit::Role;
         // Enough cards to scroll the underlying page, and enough diagnostic text to scroll the popup.
@@ -3814,6 +3823,7 @@ mod polish_tests {
 
     /// A Compact card (`CardStyle::minimal`) has its name centred on the icon beside it, as on Apps.
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn a_compact_nightly_cards_name_is_centred_on_its_icon() {
         let mut harness = page(1180.0, ThemeChoice::Dark, current(), Rc::default());
         // How far the name's centre is under the centre of the icon it is beside.
@@ -3836,6 +3846,7 @@ mod polish_tests {
     /// with the repository link, above the icon, and the "…" menu in the row of actions beside
     /// Open. A Modern card has no such link, and its menu at the top.
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn a_classic_nightly_card_has_the_strip_on_top_and_the_menu_beside_open() {
         use crate::card_style::CardLook;
         let mut harness = page(1180.0, ThemeChoice::Dark, current(), Rc::default());
@@ -3858,6 +3869,7 @@ mod polish_tests {
     /// Compact cards on a Classic Nightly card, as on Apps: the strip stays, with its link above
     /// the icon, and the tagline goes.
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn a_compact_classic_nightly_card_keeps_its_strip_and_drops_the_tagline() {
         use crate::card_style::CardLook;
         let mut harness = page(1180.0, ThemeChoice::Dark, current(), Rc::default());
@@ -4034,6 +4046,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn not_listed_and_indeterminate_uninstalled_apps_are_hidden_without_error() {
         const NO_CANDIDATE: &str = "The signed Developer Builds catalog is unavailable or has no current candidate. Refresh before installing; retained copies can still be opened.";
         let card = Card { installed: None, installable: Some(true), ..current() };
@@ -4085,6 +4098,7 @@ mod polish_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn installed_nightly_app_stays_visible_when_not_listed_or_indeterminate() {
         const NO_CANDIDATE: &str = "The signed Developer Builds catalog is unavailable or has no current candidate. Refresh before installing; retained copies can still be opened.";
 
@@ -4704,6 +4718,7 @@ mod native_bridge_tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn review_followup_real_native_catalog_hold_retries_an_expired_offer_exactly_at_its_deadline() {
         let now = artcraft_launcher_native::now();
         let held = now + 900;

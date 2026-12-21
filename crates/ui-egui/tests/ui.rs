@@ -1926,6 +1926,7 @@ fn unavailable_community_apps(view: ViewMode) -> Harness<'static, Option<Launche
 }
 
 #[test]
+#[ignore = "Atelier Gate: lists no community apps, so the Community list has none to show"]
 fn unavailable_grid_buttons_share_the_card_footer_inset() {
     let mut h = unavailable_community_apps(ViewMode::Grid);
     use artcraft_launcher_ui_egui::settings::IconSize;
@@ -1947,6 +1948,7 @@ fn unavailable_grid_buttons_share_the_card_footer_inset() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: lists no community apps, so the Community list has none to show"]
 fn unavailable_table_rows_keep_the_menu_inside_the_action_column() {
     let h = unavailable_community_apps(ViewMode::Table);
     let edge = h.get_all_by_label("Actions").next().unwrap().rect().right();
@@ -3329,6 +3331,7 @@ fn the_first_close_to_the_tray_is_explained_once() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: lists no community apps, so the Community list has none to show"]
 fn community_apps_can_be_hidden_and_restored_in_settings() {
     for view in [ViewMode::Grid, ViewMode::Table] {
         let (mut h, _) = harness(view, egui::Theme::Dark, true);
@@ -5881,9 +5884,9 @@ fn details_and_download_menu_omit_unknown_download_sizes_instead_of_one_kilobyte
         None,
     );
     h.run_steps(4);
-    h.get_by_label("VectorCraft details").scroll_to_me();
+    h.get_by_label("Quill details").scroll_to_me();
     h.run_steps(3);
-    h.get_by_label("VectorCraft details").click();
+    h.get_by_label("Quill details").click();
     h.run_steps(10);
     h.get_by_label("Latest release").scroll_to_me();
     h.run_steps(5);
@@ -5928,9 +5931,9 @@ fn manual_download_menu_omits_unknown_download_sizes_instead_of_one_kilobyte() {
         None,
     );
     h.run_steps(4);
-    h.get_by_label("More actions for VectorCraft").scroll_to_me();
+    h.get_by_label("More actions for Quill").scroll_to_me();
     h.run_steps(3);
-    h.get_by_label("More actions for VectorCraft").click();
+    h.get_by_label("More actions for Quill").click();
     h.run_steps(4);
     h.get_by_label("Arch package (.pkg.tar.zst)");
     assert!(h.query_by_label_contains("1 KB").is_none(), "download menu must not present 0 bytes as 1 KB");
@@ -6915,6 +6918,8 @@ fn settings_without_app_management_is_one_column() {
 
 /// An official app with no stable release stays hidden from the Stable tab both while Developer
 /// Builds are off and after Developer Builds are enabled (it belongs only in Developer Builds).
+/// Atelier Gate: no Atelier app has upstream's separate Nightly channel, so Frequency (no stable
+/// release) stays on the Stable tab as "Coming soon" either way, and nothing reads "Nightly only".
 #[test]
 fn nightly_only_app_is_hidden_from_stable_even_when_nightly_enabled() {
     let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
@@ -6923,7 +6928,7 @@ fn nightly_only_app_is_hidden_from_stable_even_when_nightly_enabled() {
     {
         let ui = h.state().as_ref().expect("launcher state");
         assert!(!ui.settings.nightly_enabled);
-        assert!(!ui.visible_ids_for_test().contains(&"soundcraft"), "soundcraft has no stable release and must be hidden while nightly is off");
+        assert!(ui.visible_ids_for_test().contains(&"soundcraft"), "Frequency has no stable release and stays listed while nightly is off");
     }
     assert_eq!(h.query_all_by_label("Nightly only").count(), 0);
 
@@ -6934,7 +6939,7 @@ fn nightly_only_app_is_hidden_from_stable_even_when_nightly_enabled() {
     h.run_steps(6);
     {
         let ui = h.state().as_ref().expect("launcher state");
-        assert!(!ui.visible_ids_for_test().contains(&"soundcraft"), "soundcraft must stay hidden from Stable even when Developer Builds are enabled");
+        assert!(ui.visible_ids_for_test().contains(&"soundcraft"), "Frequency stays listed when Developer Builds are enabled");
     }
     assert_eq!(h.query_all_by_label("Nightly only").count(), 0);
     assert_eq!(h.query_all_by_label("Available in Developer Builds").count(), 0);
@@ -6948,12 +6953,12 @@ fn search_shortcut_finds_an_app_by_subsequence() {
     h.run_steps(2);
     let field = h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps");
     assert!(field.accesskit_node().is_focused());
-    field.type_text("txtur");
+    field.type_text("ldgr");
     h.run_steps(3);
-    assert!(h.state().as_ref().unwrap().visible_ids_for_test().contains(&"texturecraft"));
+    assert!(h.state().as_ref().unwrap().visible_ids_for_test().contains(&"gridcraft"));
     h.key_press(egui::Key::Enter);
     h.run_steps(4);
-    h.get_by_role_and_label(egui::accesskit::Role::Dialog, "App details: TextureCraft");
+    h.get_by_role_and_label(egui::accesskit::Role::Dialog, "App details: Ledger");
 }
 
 /// Cmd+K behind an open Extension Details dialog leaves focus in the dialog: the search behind it
@@ -7014,7 +7019,7 @@ fn search_scope_prefix_lists_more_results_from_one_section() {
     h.run_steps(2);
     let field = h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps");
     let field_rect = field.rect();
-    field.type_text("craft");
+    field.type_text("e");
     h.run_steps(4);
     // A result row is taller than a scope button.
     let rows = |h: &Harness<'static, Option<LauncherUi>>| {
@@ -7023,7 +7028,7 @@ fn search_scope_prefix_lists_more_results_from_one_section() {
         toggles.into_iter().filter(|t| t.2 >= tallest - 1.0).count()
     };
     let mixed = rows(&h);
-    h.state_mut().as_mut().unwrap().set_search_for_test("apps: craft");
+    h.state_mut().as_mut().unwrap().set_search_for_test("apps: e");
     h.run_steps(4);
     let scoped = rows(&h);
     assert!(scoped > mixed, "the scoped list ({scoped}) must be longer than the mixed one ({mixed})");
@@ -7162,7 +7167,7 @@ fn search_mixed_list_shows_a_failed_catalogue_above_other_results() {
     h.run_steps(2);
     let field = h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps");
     let field_rect = field.rect();
-    field.type_text("craft");
+    field.type_text("e");
     h.run_steps(6);
     let scopes = ["All", "Apps", "Fonts", "Extensions"];
     assert!(search_popup_toggles(&h, field_rect).iter().any(|t| !scopes.contains(&t.0.as_str())), "the apps that match must still list");
@@ -7229,10 +7234,10 @@ fn search_results_are_said_to_a_screen_reader_as_they_change() {
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
     h.run_steps(2);
     assert!(search_said(&h, "Results").is_none(), "an empty field lists nothing, so there is nothing to say");
-    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("craft");
+    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("e");
     h.run_steps(4);
     let mixed = search_said(&h, "Results").expect("the count of results must be a live region");
-    h.state_mut().as_mut().unwrap().set_search_for_test("apps: craft");
+    h.state_mut().as_mut().unwrap().set_search_for_test("apps: e");
     h.run_steps(4);
     let scoped = search_said(&h, "Results").expect("the count of results must be a live region");
     assert_ne!(mixed, scoped, "a longer list must be said with its own count");
@@ -7300,7 +7305,7 @@ fn search_enter_opens_the_result_focused_with_tab() {
     h.run_steps(2);
     let field = h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps");
     let field_rect = field.rect();
-    field.type_text("craft");
+    field.type_text("e");
     h.run_steps(4);
     // Result rows are the toggle buttons under the field, after the scope buttons in the popup's
     // heading; the highlighted one is toggled on.
@@ -7341,7 +7346,7 @@ fn search_enter_with_focus_elsewhere_opens_nothing() {
     h.run_steps(4);
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
     h.run_steps(2);
-    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("craft");
+    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("e");
     h.run_steps(4);
     let dialogs = |h: &Harness<'static, Option<LauncherUi>>| {
         h.query_all_by_role(egui::accesskit::Role::Dialog)
@@ -7356,7 +7361,7 @@ fn search_enter_with_focus_elsewhere_opens_nothing() {
     h.run_steps(2);
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
     h.run_steps(2);
-    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("craft");
+    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("e");
     h.run_steps(4);
     h.key_press(egui::Key::Enter);
     h.run_steps(4);
@@ -7371,7 +7376,7 @@ fn search_shortcut_refocuses_the_field_after_arrow_navigation() {
     h.run_steps(4);
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
     h.run_steps(2);
-    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("craft");
+    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("e");
     h.run_steps(4);
     let focused_row = |h: &Harness<'static, Option<LauncherUi>>| {
         h.query_all_by_role(egui::accesskit::Role::Button)
@@ -7907,6 +7912,10 @@ fn feature_flags_default_off_hide_their_pages_on_stable() {
     h.run_steps(4);
     assert!(h.query_by_label("Add a community app").is_none(), "the Community card must stay hidden when Extensions flag is off");
     assert!(h.query_by_label("Open Extensions").is_none(), "Community CTA must stay hidden when Extensions flag is off");
+    // Atelier Gate: the Community list is empty, and its own "No apps match" would be a second
+    // one beside the search popup's below. Back to every app first.
+    h.get_by_label("All apps").click();
+    h.run_steps(4);
 
     // Global Search omits the Extensions group when Extensions is off.
     if let Some(ui) = h.state_mut().as_mut() {
@@ -7959,6 +7968,7 @@ fn feature_flags_default_off_hide_their_pages_on_stable() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: lists no community apps, so the Community list has none to show"]
 fn a_click_in_the_page_leaves_the_drawn_page_as_the_one_that_drew() {
     use artcraft_launcher_ui_egui::{Drawn, Page};
     let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
@@ -8012,12 +8022,10 @@ fn feature_flags_enable_extensions_ai_connections_and_themecraft_sync() {
     }
     h.run_steps(4);
 
-    // Extensions tab and Community CTA are visible when enabled.
+    // Extensions tab and Community CTA are visible when enabled. (Atelier Gate: no community app
+    // is listed, so the Community list shows its empty state, not the card that leads to
+    // Extensions.)
     h.get_by_label("Extensions");
-    h.get_by_label("Community").click();
-    h.run_steps(4);
-    h.get_by_label("Add a community app");
-    h.get_by_label("Open Extensions");
 
     // Wide Settings shows API & Local Models, Extensions, and the theme tiles in Appearance. MCP
     // connections has its own flag (`AI-MCP`), which the backend reports with the agents state.
@@ -8287,7 +8295,7 @@ fn search_keeps_keyboard_focus_when_resized_between_header_and_body() {
     h.run_steps(4);
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
     h.run_steps(2);
-    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("photo");
+    h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("pig");
     h.run_steps(3);
     for width in [560.0, 1280.0] {
         h.set_size(egui::vec2(width, 900.0));
@@ -8451,7 +8459,9 @@ fn compact_header_menu_keeps_all_pages_and_window_controls_reachable() {
 /// the button is whole in view and not under the edge of the list or of the page.
 #[test]
 fn tab_brings_the_last_app_icons_row_into_view() {
-    for height in [820.0, 560.0, 440.0] {
+    // Atelier Gate: twelve apps fit an 820 px window, so only the shorter ones start with the
+    // last row out of view.
+    for height in [560.0, 440.0] {
         let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
         h.set_size(egui::vec2(1280.0, height));
         h.run_steps(4);
@@ -8577,13 +8587,13 @@ fn apps_cards_not_installed_show_a_download_total_once_the_backend_sends_one() {
     with_counts.push(Event::DownloadCount { app: "photocraft".into(), total: 2_750_000 });
     with_counts.push(Event::DownloadCount { app: "cadcraft".into(), total: 48_213 });
     with_counts.push(Event::DownloadCount { app: "vectorcraft".into(), total: 1 });
-    with_counts.push(Event::DownloadCount { app: "mailcraft".into(), total: 3_400 });
+    with_counts.push(Event::DownloadCount { app: "deckcraft".into(), total: 3_400 });
     let (mut harness, _) = harness_with(with_counts, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
     harness.run_steps(4);
     // Cards not installed show the total on their footer line; PhotoCraft is installed, so it doesn't.
     harness.get_by_label_contains("48k downloads");
     harness.get_by_label_contains("1 download");
-    harness.get_by_label_contains("3.4k downloads"); // A community app's card, not installed.
+    harness.get_by_label_contains("3.4k downloads"); // Atelier Gate: Podium, not installed (Gate lists no community apps).
     assert!(harness.query_by_label_contains("1 downloads").is_none(), "one download reads in the singular");
     assert!(harness.query_by_label_contains("M downloads").is_none(), "an installed app's card leaves the total out");
     // The total sits on the footer line beside Install, below the publisher line.
@@ -8936,9 +8946,9 @@ fn appearance_logo_grid_chooses_the_header_logo_style() {
     let [first, second, last] = [LogoStyle::ALL[0], LogoStyle::ALL[1], LogoStyle::ALL[LogoStyle::ALL.len() - 1]].map(|style| tile(style.label()));
     assert!(second.left() >= first.right() && second.top() < first.bottom(), "the second tile is beside the first: {first:?} {second:?}");
     assert!(last.top() >= first.bottom(), "the tiles wrap to a second row: {first:?} {last:?}");
-    h.get_by_role_and_label(egui::accesskit::Role::Button, "A mark").scroll_to_me();
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Mark").scroll_to_me();
     h.run_steps(3);
-    h.get_by_role_and_label(egui::accesskit::Role::Button, "A mark").click();
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Mark").click();
     h.run_steps(3);
     let ui = h.state().as_ref().unwrap();
     assert_eq!(ui.theme_layout_shown().logo, LogoStyle::Mark, "the clicked tile's style is chosen");
@@ -9026,7 +9036,7 @@ fn classic_cards_are_square_side_by_side_and_fit_a_single_column_window() {
     h.state_mut().as_mut().unwrap().settings.theme_source = artcraft_launcher_ui_egui::theme_suite::ThemeSource::Legacy;
     h.set_size(egui::vec2(1440.0, 1000.0));
     h.run_steps(6);
-    let card = h.get_by_label("PhotoCraft details").rect();
+    let card = h.get_by_label("Pigment details").rect();
     assert!((card.width() - card.height()).abs() <= 1.0, "square (1:1) beside its neighbours: {card:?}");
     h.set_size(egui::vec2(720.0, 700.0));
     h.run_steps(6);
@@ -9975,7 +9985,7 @@ fn one_draft_covers_the_colours_the_cards_and_the_logo() {
     let layout = h.state().as_ref().unwrap().theme_layout_shown();
 
     flip_switch(&mut h, "Compact cards");
-    click_button(&mut h, "A mark");
+    click_button(&mut h, "Mark");
     h.get_by_role_and_label(Role::TextInput, "Accent").scroll_to_me();
     h.run_steps(4);
     h.get_by_role_and_label(Role::TextInput, "Accent").click();

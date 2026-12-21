@@ -1063,11 +1063,11 @@ stencilcraft	Vinyl, stencil and laser cut studio	ვინილის, ტრ�
 	Cards	Cards
 	The theme was not deleted: {error}	The theme was not deleted: {error}
 
-# Atelier Gate rows from the 2026-12 upstream sync: English until translated (product names stay English).
+# Atelier Gate rows from the 2026-12 upstream sync (clean-room, from the English meaning; product names stay English).
 	Atelier	Atelier
-	Atelier apps	Atelier apps
-	Only show the Nation's own apps.	Only show the Nation's own apps.
-	The Atelier Gate mark in the header.	The Atelier Gate mark in the header.
+	Atelier apps	Atelier-ის აპები
+	Only show the Nation's own apps.	მხოლოდ Nation-ის საკუთარი აპების ჩვენება.
+	The Atelier Gate mark in the header.	Atelier Gate-ის ნიშანი სათაურში.
 
 # Empty Nightly page (English fallback until translated in craft-i18n).
 	Check again	Check again

@@ -115,6 +115,7 @@ fn shared_selection_backend_configuration_keeps_legacy_tracks_but_reconciles_eve
     }
 }
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn shared_selection_mac_admission_follows_the_pinned_nightly_signing_team() {
     let app = CraftApp::by_id("photocraft").unwrap();
     let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
@@ -164,7 +165,8 @@ fn shared_selection_a_feed_repo_rename_keeps_the_apps_separate_channel_policy() 
     let feed = Feed::parse(r#"{"repo_renames":[{"old_name":"Aetherion-Nation-Builders/atelier-pigment","new_name":"Aetherion-Nation-Builders/atelier-pigment-studio"}]}"#).unwrap();
     let photo = release_query(Some(&feed), CraftApp::by_id("photocraft").unwrap());
     assert_eq!(photo.repo, "Aetherion-Nation-Builders/atelier-pigment-studio");
-    assert!(photo.separate_nightly, "the policy follows the app, not the renamed repo string");
+    // Atelier Gate: no Atelier app has upstream's separate Nightly channel, before or after a rename.
+    assert!(!photo.separate_nightly, "the policy follows the app, not the renamed repo string");
     assert!(!release_query(Some(&feed), &artcraft_launcher_core::upstream_apps::SOLIDCRAFT).separate_nightly);
 }
 

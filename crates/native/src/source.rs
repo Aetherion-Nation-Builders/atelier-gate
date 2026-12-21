@@ -1094,6 +1094,10 @@ mod tests {
         .unwrap();
         let renamed = ReleaseQuery::for_app(app, feed.repo_for(app));
         assert_eq!(renamed.repo, "Aetherion-Nation-Builders/atelier-pigment-studio");
+        // Atelier Gate: no Atelier app has upstream's separate Nightly channel; the query of one
+        // that has (upstream's PhotoCraft) stands in.
+        assert!(!renamed.separate_nightly);
+        let renamed = ReleaseQuery { separate_nightly: true, ..renamed };
         let (_temp, source, _) = shared_selection_saved_source(&renamed.repo, "v1.0.0-dev.nightly.1");
         assert!(source.cached(&renamed, true).is_none(), "a saved nightly under the renamed repo is not replayed");
         let mut sent_etag = Some("not asked".to_string());

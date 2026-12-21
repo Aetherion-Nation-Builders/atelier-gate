@@ -762,6 +762,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn verified_descriptor_collects_all_admitted_linux_formats() {
         use super::*;
         use artcraft_launcher_core::Arch;
@@ -903,6 +904,7 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
+    #[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
     fn craft_anything_flatpak_run_args_uses_sanitized_flatpak_id() {
         use super::*;
         use artcraft_launcher_core::Arch;

@@ -2668,25 +2668,20 @@ mod tests {
 
     #[test]
     /// An official app with no stable release stays hidden from the Stable list and download order
-    /// both while Developer Builds are off and after Developer Builds are enabled.
+    /// both while Developer Builds are off and after Developer Builds are enabled. (Atelier Gate:
+    /// no Atelier app has upstream's separate Nightly channel, so one with no stable release stays
+    /// on the Stable list as "Coming soon" either way.)
     fn nightly_only_app_is_hidden_from_stable_even_when_developer_builds_are_enabled() {
-        let (mut ui, sent, _ctx) = launcher();
+        let (mut ui, _sent, _ctx) = launcher();
         ui.handle(Event::Latest {
             app: "soundcraft".into(),
             latest: LatestRelease::None,
             from: artcraft_launcher_core::protocol::Origin::ArtCraftApi,
         });
         assert!(!ui.settings.nightly_enabled);
-        assert!(!ui.visible_ids().contains(&"soundcraft"), "nightly-only app should be hidden while Developer Builds are off");
-        ui.configure();
-        let order = last_order(&sent).expect("an order is sent");
-        assert!(!order.iter().any(|id| id == "soundcraft"), "nightly-only app should be left out of download order: {order:?}");
-
+        assert!(ui.visible_ids().contains(&"soundcraft"), "an Atelier app with no release stays listed while Developer Builds are off");
         ui.settings.nightly_enabled = true;
-        assert!(!ui.visible_ids().contains(&"soundcraft"), "nightly-only app should stay hidden from Stable when Developer Builds are enabled");
-        ui.configure();
-        let order = last_order(&sent).expect("an order is sent");
-        assert!(!order.iter().any(|id| id == "soundcraft"), "nightly-only app should stay out of Stable download order: {order:?}");
+        assert!(ui.visible_ids().contains(&"soundcraft"), "an Atelier app with no release stays listed when Developer Builds are enabled");
     }
 
     #[test]
@@ -2728,16 +2723,19 @@ mod tests {
         assert!(ui.visible_ids().contains(&"soundcraft"));
 
         let local = ui.entry("soundcraft").expect("installed app");
-        assert_eq!(crate::card_parts::strip_version(local, &AppStatus::Installed, None), vec![("No stable release".into(), false)]);
+        // Gate: "No stable release" is for an app with its own Nightly channel; an Atelier app
+        // shows its installed version.
+        assert_eq!(crate::card_parts::strip_version(local, &AppStatus::Installed, None), vec![("v0.1.0".into(), true)]);
         assert_eq!(local.installed_label().as_deref(), Some("0.1.0"));
 
-        // Community app without a separate Nightly channel stays visible as "Coming soon".
+        // Community app without a separate Nightly channel stays visible as "Coming soon". (Gate
+        // lists no community apps; every Atelier app is without one.)
         ui.handle(Event::Latest {
-            app: "solidcraft".into(),
+            app: "vectorcraft".into(),
             latest: LatestRelease::None,
             from: artcraft_launcher_core::protocol::Origin::ArtCraftApi,
         });
-        assert!(ui.visible_ids().contains(&"solidcraft"));
+        assert!(ui.visible_ids().contains(&"vectorcraft"));
     }
 
     #[test]
@@ -2745,10 +2743,13 @@ mod tests {
     /// "Coming soon".
     fn nightly_only_status_text_distinguishes_official_from_community() {
         set_current(crate::i18n::Lang::EN);
-        let official = AppEntry::new(artcraft_launcher_core::CraftApp::by_id("soundcraft").unwrap());
+        // Gate: upstream's official app stands in for "official"; an Atelier app reads as Coming soon.
+        let official = AppEntry::new(&artcraft_launcher_core::upstream_apps::CRAFT_ANYTHING);
         let community = AppEntry::new(&artcraft_launcher_core::upstream_apps::SOLIDCRAFT);
+        let atelier = AppEntry::new(artcraft_launcher_core::CraftApp::by_id("soundcraft").unwrap());
         assert_eq!(crate::model::entry_status_text(&official, &AppStatus::NoRelease, true), ("Nightly only".into(), crate::model::Tone::Info));
         assert_eq!(crate::model::entry_status_text(&community, &AppStatus::NoRelease, true), ("Coming soon".into(), crate::model::Tone::Faint));
+        assert_eq!(crate::model::entry_status_text(&atelier, &AppStatus::NoRelease, true), ("Coming soon".into(), crate::model::Tone::Faint));
     }
 
     #[test]
@@ -2786,7 +2787,7 @@ mod tests {
         use egui_kittest::kittest::Queryable;
         h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").focus();
         h.run_steps(2);
-        h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("craft");
+        h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Search apps").type_text("e");
         h.run_steps(2);
         assert!(h.state().as_ref().expect("harness state").search_open, "typing in Settings opens the results");
         h.key_press(egui::Key::Enter);
@@ -2826,7 +2827,7 @@ mod tests {
             let launcher = h.state_mut().as_mut().expect("harness state");
             #[cfg(not(target_arch = "wasm32"))]
             launcher.preview_font_library(Vec::new());
-            launcher.search = "craft".into();
+            launcher.search = "e".into(); // Gate: a letter in most Atelier names
             launcher.search_open = true;
         }
         h.run_steps(2);
@@ -2917,7 +2918,7 @@ mod tests {
             {
                 let launcher = h.state_mut().as_mut().expect("harness state");
                 launcher.detail = None;
-                launcher.search = "craft".into();
+                launcher.search = "e".into(); // Gate: a letter in most Atelier names
                 launcher.search_open = true;
             }
             h.run_steps(2);

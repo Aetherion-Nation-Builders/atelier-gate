@@ -33,6 +33,7 @@ fn assert_catalog_only(requests: &Requests, label: &str) {
     println!("{label}: getartcraft.com={}, api.github.com=0, github.com=0, payloads=0", requests.len());
 }
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn cold_warm_manual_scheduled_and_failed_catalog_refresh_never_contact_github() {
     let (_temp, mut backend, requests) = setup();
     let mode = Arc::new(AtomicUsize::new(0));
@@ -127,6 +128,7 @@ fn selection(backend: &NativeBackend, run: u64) -> (String, Vec<u8>, Release) {
 }
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))] // A Nightly install plan is staged only there.
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn install_verifies_only_the_exact_selected_build_before_requesting_its_payload() {
     let (_temp, mut backend, requests) = setup();
     let (descriptor_url, body, release) = selection(&backend, 20);
@@ -204,6 +206,7 @@ fn changed_selection_queued_install_and_off_then_on_never_substitute_a_build() {
 
 #[cfg(target_os = "linux")]
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn update_verifies_only_the_selected_build_and_failed_verification_keeps_the_owned_copy() {
     for invalid in [false, true] {
         let (_temp, mut backend, requests) = setup();
@@ -301,6 +304,7 @@ fn descriptor_response_observes_opt_out_and_server_retry_before_any_payload() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn explicit_fresh_catalog_absence_removes_an_offer_but_unknown_and_stale_do_not_claim_absence() {
     let (_temp, backend, _) = setup();
     selection(&backend, 20);
@@ -405,6 +409,7 @@ fn multi_format_selection(backend: &NativeBackend) -> (String, Vec<u8>) {
 
 #[cfg(target_os = "linux")]
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn catalog_selection_keeps_flatpak_first_settings_and_exact_queued_package_identity() {
     for change_settings in [false, true] {
         let (_temp, mut backend, requests) = setup();
@@ -592,6 +597,7 @@ fn review_catalog_publication_updates_ready_reports_and_preserves_an_unchanged_p
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))] // A Nightly install plan is staged only there.
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn review_descriptor_deadline_does_not_block_artcraft_refresh_or_get_cleared_by_it() {
     let (_temp, mut backend, requests) = setup();
     let (_, _, release) = selection(&backend, 20);
@@ -674,6 +680,7 @@ fn review_failed_startup_save_does_not_consume_activation_revalidation() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn review_disabled_checks_do_not_replay_or_reverify_the_disk_catalog() {
     let (_temp, mut backend, _) = setup();
     let http = Http::new().unwrap();
@@ -690,6 +697,7 @@ fn review_disabled_checks_do_not_replay_or_reverify_the_disk_catalog() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn review_legacy_github_hold_allows_manual_and_scheduled_catalog_after_load_or_repair() {
     for repair in [false, true] {
         for manual in [false, true] {
@@ -722,6 +730,7 @@ fn review_legacy_github_hold_allows_manual_and_scheduled_catalog_after_load_or_r
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn review_legacy_migration_preserves_the_independent_persisted_artcraft_throttle() {
     let (_temp, mut backend, requests) = setup();
     *backend.shared.feed_throttle.lock().unwrap() = FeedThrottle::load(&backend.paths.feed_throttle(), crate::now());
@@ -900,6 +909,7 @@ fn app_events<'a>(events: &'a [Event]) -> impl DoubleEndedIterator<Item = &'a Ev
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))] // A Nightly install plan is staged only there.
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn review_followup_install_rechecks_the_selection_after_its_download_turn() {
     let (_temp, mut backend, requests) = setup();
     let (descriptor_url, body, _) = selection(&backend, 20);
@@ -1005,6 +1015,7 @@ fn review_followup_status_carries_the_listing_reconciliation_as_its_lower_bound(
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn review_followup_held_catalog_request_spends_no_turn_or_activation_revalidation() {
     for cached in [false, true] {
         let (_temp, mut backend, requests) = setup();
@@ -1049,6 +1060,7 @@ fn review_followup_held_catalog_request_spends_no_turn_or_activation_revalidatio
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn review_followup_expired_uninstalled_offer_is_revalidated_before_its_cadence() {
     let (_temp, mut backend, requests) = setup();
     let platform = backend.platform.unwrap();
@@ -1105,6 +1117,7 @@ fn last_for_app(events: &[Event]) -> (Option<bool>, Option<artcraft_launcher_cor
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn review_followup_held_catalog_deadline_reaches_check_completion_and_gates_automatic_sweeps() {
     let (_temp, mut backend, requests) = setup();
     backend.http = Some(Http::new().unwrap().without_token().with_test_transport(requests.clone(), |url, _| match url {
@@ -1140,6 +1153,7 @@ fn review_followup_held_catalog_deadline_reaches_check_completion_and_gates_auto
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn manual_check_clears_earlier_catalog_hold_when_fetch_succeeds() {
     let (_temp, mut backend, requests) = setup();
     backend.http = Some(Http::new().unwrap().without_token().with_test_transport(requests.clone(), |url, _| match url {
@@ -1169,6 +1183,7 @@ fn manual_check_clears_earlier_catalog_hold_when_fetch_succeeds() {
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))] // A Nightly install plan is staged only there.
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn review_followup_install_offer_must_be_the_build_the_card_showed() {
     let (_temp, mut backend, requests) = setup();
     let (_, _, shown) = selection(&backend, 20);

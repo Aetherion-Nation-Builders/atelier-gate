@@ -1028,10 +1028,10 @@ stencilcraft	Vinyl, stencil and laser cut studio	Studio pro vinyl, šablony a la
 	Cards	Cards
 	The theme was not deleted: {error}	The theme was not deleted: {error}
 
-# Atelier Gate rows from the 2026-12 upstream sync: English until translated (product names stay English).
-	Atelier apps	Atelier apps
-	Only show the Nation's own apps.	Only show the Nation's own apps.
-	The Atelier Gate mark in the header.	The Atelier Gate mark in the header.
+# Atelier Gate rows from the 2026-12 upstream sync (clean-room, from the English meaning; product names stay English).
+	Atelier apps	Aplikace Atelier
+	Only show the Nation's own apps.	Zobrazit jen vlastní aplikace Nation.
+	The Atelier Gate mark in the header.	Značka Atelier Gate v záhlaví.
 
 # Empty Nightly page (English fallback until translated in craft-i18n).
 	Check again	Check again

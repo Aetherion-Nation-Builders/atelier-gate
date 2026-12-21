@@ -73,8 +73,13 @@ impl CraftApp {
     /// This app has a separate Nightly destination on every host, even where installation refuses.
     /// Every official Craft App in the signed catalog uses the separate Nightly channel; community
     /// apps and the launcher itself keep the ordinary version picker.
+    ///
+    /// Atelier Gate: only an app published from `storytold/` can have one (upstream's Developer
+    /// Builds need ArtCraft's signed catalog, signing identities and registry; see
+    /// [`crate::nightly`]). The Atelier apps keep the ordinary version picker, and an Atelier app
+    /// with no release yet shows as "Coming soon" instead of being hidden as "Nightly only".
     pub fn has_separate_nightly_channel(&self) -> bool {
-        self.kind == AppKind::Official && self.id != LAUNCHER_ID
+        self.kind == AppKind::Official && self.id != LAUNCHER_ID && self.repo.starts_with("storytold/")
     }
 
     /// `ai.storyteller.<id>`: macOS bundle id, Flatpak id and Linux desktop-file id.
@@ -275,14 +280,16 @@ mod tests {
         assert_eq!(LAUNCHER.repo, LAUNCHER_REPO);
     }
 
-    /// Every official app uses the separate Nightly channel, the launcher itself never does. (Gate:
-    /// upstream also checks `craft-nightly-registry/v1`, which names storytold's repos, not the
-    /// Nation's; no Atelier app is in it.)
+    /// Upstream's official apps use the separate Nightly channel, the launcher itself never does.
+    /// (Gate: no Atelier app does, since Developer Builds need storytold's repos, ArtCraft's
+    /// signing identities and `craft-nightly-registry/v1`, which names no Atelier app.)
     #[test]
     fn separate_nightly_channel_follows_official_apps() {
         for app in &SUITE {
-            assert_eq!(app.has_separate_nightly_channel(), app.kind == AppKind::Official, "{}", app.id);
+            assert!(!app.has_separate_nightly_channel(), "{}", app.id);
         }
+        assert!(crate::upstream_apps::CRAFT_ANYTHING.has_separate_nightly_channel());
+        assert!(!crate::upstream_apps::SOLIDCRAFT.has_separate_nightly_channel());
         assert!(!LAUNCHER.has_separate_nightly_channel());
     }
 
