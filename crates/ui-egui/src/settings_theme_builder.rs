@@ -3,7 +3,7 @@
 //! - Themes, the gallery: the theme tiles in their groups (`settings_theme_tiles`), and under the
 //!   tiles the chosen theme's row of actions (`settings_theme_library`).
 //! - Customize: Colors and shape (the ThemeCraft lite editor, `settings_theme_editor`), Cards,
-//!   Spacing and Logo (here), and the save bar (`settings_theme_save`).
+//!   Spacing and Logo (here), and under the Live preview the save bar (`settings_theme_save`).
 //!
 //! Invariants: every control on Customize changes the builder's draft only (`theme_builder`): the
 //! window and the preview follow each click, and nothing is saved before the save bar's Save or
@@ -94,18 +94,20 @@ fn percent(ui: &mut Ui, pct: u16) {
 }
 
 /// Card height: one slider with three fixed points, marked under the track (`card_style`). The
-/// helper names the shape at each of them.
+/// helper names the shape at each of them, then says what a window one column wide does: there
+/// the slider changes nothing to see (`card_parts::card_row_height`), whatever its value.
 fn card_height_row(ui: &mut Ui, layout: &mut ThemeLayout) {
     use crate::card_style::{SHAPE, SQUARE};
     let (first, last) = (*SHAPE.start(), *SHAPE.end());
-    let helper = match layout.card_shape_pct {
+    let shape = match layout.card_shape_pct {
         pct if pct == first => tl!("Cards have their original shape. Drag to make them taller in Apps and Nightly."),
-        SQUARE => tl!("Square cards (1:1). They stay square at any window size."),
+        SQUARE => tl!("Square cards (1:1)."),
         pct if pct >= last => tl!("Cards are as tall for their width as the original is wide for its height."),
         pct if pct < SQUARE => tl!("Between the original shape and square."),
         _ => tl!("Taller than square."),
     };
-    setting_row(ui, tl!("Card height"), helper, |ui, label| {
+    let helper = format!("{shape} {}", tl!("In a window one column wide, a card keeps its own height."));
+    setting_row(ui, tl!("Card height"), &helper, |ui, label| {
         let pct = &mut layout.card_shape_pct;
         percent(ui, *pct);
         let slider = crate::slider::slider(ui, pct, SHAPE, 5.0, CONTROL_W - SLIDER_VALUE_W, label);
@@ -114,14 +116,14 @@ fn card_height_row(ui: &mut Ui, layout: &mut ThemeLayout) {
 }
 
 impl LauncherUi {
-    /// Appearance > Themes: the gallery. Choosing a tile with changes unsaved asks about them here.
+    /// Appearance > Themes: the gallery. Choosing a tile with changes unsaved asks about them
+    /// (`settings_categories` draws the question, on every page).
     pub(crate) fn settings_appearance_themes(&mut self, ui: &mut Ui, host: &mut dyn crate::app::Host) {
-        let shown = self.theme_to_edit(ui.ctx().theme() == egui::Theme::Dark);
         self.theme_gallery(ui, host);
-        self.theme_ask(ui, shown.as_ref());
     }
 
-    /// Appearance > Customize: the builder's sections in order, then its save bar.
+    /// Appearance > Customize: the builder's sections in order. Its save bar is under the Live
+    /// preview (`settings_context_cards`).
     pub(crate) fn settings_appearance_customize(&mut self, ui: &mut Ui) {
         // The theme the editor and the saves work on, as it is before this frame's edits.
         let shown = self.theme_to_edit(ui.ctx().theme() == egui::Theme::Dark);
@@ -133,7 +135,6 @@ impl LauncherUi {
         self.theme_spacing(ui);
         section_heading(ui, tl!("Logo"), tl!("The Atelier Gate mark in the header."));
         self.theme_logo(ui);
-        self.theme_save_bar(ui, shown.as_ref());
     }
 
     /// The theme's cards: their style, their height, their gap, the colour under the pointer and Compact cards.

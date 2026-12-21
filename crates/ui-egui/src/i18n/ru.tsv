@@ -933,7 +933,6 @@ stencilcraft	Vinyl, stencil and laser cut studio	Студия винила, тр
 	Themes	Themes
 	Show	Show
 	Hide	Hide
-	Legacy	Legacy
 	Match suite	Match suite
 	{name} copy	{name} copy
 	The copy could not be given an id.	The copy could not be given an id.
@@ -1007,7 +1006,8 @@ stencilcraft	Vinyl, stencil and laser cut studio	Студия винила, тр
 	GitHub: {name}	GitHub: {name}
 	Card height	Card height
 	Cards have their original shape. Drag to make them taller in Apps and Nightly.	Cards have their original shape. Drag to make them taller in Apps and Nightly.
-	Square cards (1:1). They stay square at any window size.	Square cards (1:1). They stay square at any window size.
+	Square cards (1:1).	Square cards (1:1).
+	In a window one column wide, a card keeps its own height.	In a window one column wide, a card keeps its own height.
 	Cards are as tall for their width as the original is wide for its height.	Cards are as tall for their width as the original is wide for its height.
 	Between the original shape and square.	Between the original shape and square.
 	Taller than square.	Taller than square.
@@ -1052,6 +1052,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	Студия винила, тр
 	Saved to your themes and shown in the launcher.	Saved to your themes and shown in the launcher.
 	Save your theme changes?	Save your theme changes?
 	{name} has changes that are not saved. Choosing another theme without saving drops them.	{name} has changes that are not saved. Choosing another theme without saving drops them.
+	{name} has changes that are not saved. Leaving without saving drops them.	{name} has changes that are not saved. Leaving without saving drops them.
 	Cards	Cards
 	The theme was not deleted: {error}	The theme was not deleted: {error}
 
@@ -1060,3 +1061,10 @@ stencilcraft	Vinyl, stencil and laser cut studio	Студия винила, тр
 	Atelier apps	Atelier apps
 	Only show the Nation's own apps.	Only show the Nation's own apps.
 	The Atelier Gate mark in the header.	The Atelier Gate mark in the header.
+
+# Empty Nightly page (English fallback until translated in craft-i18n).
+	Check again	Check again
+	Check for updates to find developer builds.	Check for updates to find developer builds.
+	Couldn’t load developer builds. Check your connection and try again.	Couldn’t load developer builds. Check your connection and try again.
+	Looking for developer builds…	Looking for developer builds…
+	No developer builds are available right now.	No developer builds are available right now.
