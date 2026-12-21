@@ -589,7 +589,7 @@ mod tests {
                 let saved = serde_json::to_vec(&original).unwrap();
                 let mut loaded: Settings = serde_json::from_slice(&saved).unwrap();
                 loaded.migrate();
-                let mut expected = original.clone();
+                let expected = original.clone();
                 // Every app with its own Nightly channel migrates now, not just PhotoCraft. (Atelier
                 // Gate: no Atelier app has one, so Pigment's and Reel's tracks stay as saved.)
                 assert_eq!(
