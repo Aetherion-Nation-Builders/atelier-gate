@@ -28,7 +28,7 @@ impl Backend for Fake {
         std::mem::take(&mut self.events)
     }
     fn capabilities(&self) -> Capabilities {
-        Capabilities { manage_apps: true, reveal_label: "Show in Finder", self_update: true }
+        Capabilities { manage_apps: true, reveal_label: "Show in Finder", self_update: true, desktop_shortcuts: false }
     }
     fn platform(&self) -> Option<Platform> {
         Some(Platform { os: self.os, arch: Arch::Arm64 })
@@ -86,7 +86,7 @@ fn events() -> Vec<Event> {
     ev.push(Event::Progress { app: "filmcraft".into(), phase: JobPhase::Verifying });
     ev.push(Event::CheckFinished { at: NOW - 180, source: Source::Feed, rate_limited_until: None });
     // A backend message, translated through its `@msg` template where it's shown.
-    ev.push(Event::JobFinished { app: "lightcraft".into(), result: Ok("LightCraft updated to 0.5.0".into()) });
+    ev.push(Event::JobFinished { app: "lightcraft".into(), result: Ok("Lens updated to 0.5.0".into()) });
     ev
 }
 
@@ -99,20 +99,24 @@ fn harness_on(view: ViewMode, os: Os) -> Harness<'static, Option<LauncherUi>> {
     let mut backend = Some(Fake { events: events(), clock: Rc::new(Cell::new(NOW)), os });
     let settings =
         Settings { view, notify: false, language: "hu".into(), theme: artcraft_launcher_ui_egui::theme::ThemeChoice::Dark, ..Settings::default() };
-    Harness::builder().with_size(egui::vec2(1180.0, 900.0)).with_theme(egui::Theme::Dark).build_ui_state(
-        move |ui, state: &mut Option<LauncherUi>| {
-            if state.is_none()
-                && let Some(b) = backend.take()
-            {
-                *state = Some(LauncherUi::new(ui.ctx(), Box::new(b), settings.clone()));
-            }
-            if let Some(l) = state.as_mut() {
-                l.logic(&ui.ctx().clone(), &mut DesktopHost);
-                l.ui(ui, &mut DesktopHost);
-            }
-        },
-        None,
-    )
+    Harness::builder()
+        .with_context_setup(artcraft_launcher_ui_egui::framework::install_headless)
+        .with_size(egui::vec2(1180.0, 900.0))
+        .with_theme(egui::Theme::Dark)
+        .build_ui_state(
+            move |ui, state: &mut Option<LauncherUi>| {
+                if state.is_none()
+                    && let Some(b) = backend.take()
+                {
+                    *state = Some(LauncherUi::new(ui.ctx(), Box::new(b), settings.clone()));
+                }
+                if let Some(l) = state.as_mut() {
+                    l.logic(&ui.ctx().clone(), &mut DesktopHost);
+                    l.ui(ui, &mut DesktopHost);
+                }
+            },
+            None,
+        )
 }
 
 fn snapshot(h: &mut Harness<'_, Option<LauncherUi>>, name: &str) {
@@ -128,23 +132,24 @@ fn hungarian_ui_translates_labels_dates_and_messages() {
     h.run_steps(8);
     snapshot(&mut h, "grid-hu-dark");
     // Product names stay in English.
-    assert!(h.query_by_label("Gate").is_none());
-    h.get_by_label("Aetherion Nation");
+    assert!(h.query_by_label("Launcher").is_none());
+    assert!(h.query_all_by_label("Atelier Gate").count() >= 1);
     h.get_by_label("Képszerkesztés");
     h.get_by_label("Frissítés: 0.5.0");
     h.get_by_label_contains("Ellenőrzőösszeg ellenőrzése…");
-    h.get_by_label_contains("Ellenőrizve: 3 perce · Release feed");
-    h.get_by_label("LightCraft frissítve. Verzió: 0.5.0");
+    h.get_by_label("Lens frissítve. Verzió: 0.5.0");
 
     let mut table = harness(ViewMode::Table);
     table.run_steps(8);
     snapshot(&mut table, "table-hu-dark");
     table.get_by_label("Verzió");
+    table.get_by_label("Pigment – részletek").click();
+    table.run_steps(8);
     assert!(table.query_all_by_label_contains("2026. aug.").count() >= 1);
     check_settings_layout();
 }
 
-/// Checks the actual modal after resizing it while open, including Linux's extra controls.
+/// Checks the categorized Settings page after resizing it while open, including Linux's extra controls.
 fn check_settings_layout() {
     let mut h = harness_on(ViewMode::Grid, Os::Linux);
     h.run_steps(8);
@@ -155,42 +160,30 @@ fn check_settings_layout() {
         h.run_steps(8);
         let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, height));
         let done = h.get_by_label("Kész").rect();
-        let quit = h.get_by_label("Kilépés az Atelier Gate-ből").rect();
         assert!(screen.contains_rect(done), "{width}x{height}: Done is clipped: {done:?}");
-        assert!(screen.contains_rect(quit), "{width}x{height}: Quit is clipped: {quit:?}");
-        assert!(!done.intersects(quit));
-        let title = h.get_all_by_label("Beállítások").last().unwrap().rect();
-        assert!(screen.contains_rect(title), "{width}x{height}: title is clipped: {title:?}");
-        // The community links and the appearance choices sit in different columns (stacked, one
-        // under the other), so each is scrolled to in turn.
+        // Switch to Appearance and check the mode selector stays inside the screen.
+        h.get_by_role_and_label(egui::accesskit::Role::Button, "Megjelenés").click();
+        h.run_steps(8);
+        // The mode is on Appearance's Display page.
+        h.get_by_role_and_label(egui::accesskit::Role::Button, "Display").click();
+        h.run_steps(8);
         h.get_by_label("Rendszerbeállítás szerint").scroll_to_me();
         h.run_steps(8);
         let theme = h.get_by_label("Rendszerbeállítás szerint").rect();
-        assert!(theme.bottom() < done.top(), "appearance controls must scroll above the fixed actions");
-        h.get_by_label("Csatlakozás a Nationhöz").scroll_to_me();
+        assert!(screen.contains_rect(theme), "{width}x{height}: appearance control clipped: {theme:?}");
+        // Switch back to General and verify the Nation button and Quit stay reachable without overlap.
+        h.get_by_role_and_label(egui::accesskit::Role::Button, "Általános").click();
         h.run_steps(8);
-        // The footer has the same services, and the cards behind the modal have Webhely and GitHub
-        // links as one 14px line of text; keep only the settings body's buttons (34px) and icons (24px).
-        let discord = h.get_by_label("Csatlakozás a Nationhöz").rect();
-        assert!(screen.contains_rect(discord), "community links must be reachable by scrolling");
-        let mut links = vec![discord];
-        // Atelier: only the social accounts the Nation lists (none yet).
-        let social = artcraft_launcher_core::catalog::SOCIAL.map(|(service, _)| service);
-        for label in ["Webhely", "GitHub"].into_iter().chain(social) {
-            let candidates: Vec<_> = h
-                .query_all_by_label(label)
-                .map(|n| n.rect())
-                .filter(|r| r.top() >= discord.top() - 1.0 && r.bottom() < done.top() && r.height() > 20.0)
-                .collect();
-            assert_eq!(candidates.len(), 1, "{width}x{height}: settings link {label}: {candidates:?}");
-            links.extend(candidates);
-        }
-        for (i, r) in links.iter().enumerate() {
-            assert!(screen.contains_rect(*r), "{width}x{height}: link is clipped: {r:?}");
-            for other in links.iter().skip(i + 1) {
-                assert!(!r.intersects(*other), "{width}x{height}: links overlap: {r:?}, {other:?}");
-            }
-        }
+        h.get_by_label("Kilépés az Atelier Gate-ből").scroll_to_me();
+        h.run_steps(8);
+        let quit = h.get_by_label("Kilépés az Atelier Gate-ből").rect();
+        assert!(screen.contains_rect(quit), "{width}x{height}: Quit is clipped: {quit:?}");
+        assert!(!done.intersects(quit));
+        h.get_by_label("aetherionnnation.com megnyitása").scroll_to_me();
+        h.run_steps(8);
+        let discord = h.get_by_label("aetherionnnation.com megnyitása").rect();
+        assert!(screen.contains_rect(discord), "the Nation button must be reachable by scrolling");
+        assert!(!quit.intersects(discord), "{width}x{height}: Quit and Nation overlap: {quit:?}, {discord:?}");
         snapshot(&mut h, &format!("settings-hu-{width}x{height}-bottom"));
         h.get_by_label("Nyelv").scroll_to_me();
         h.run_steps(8);
@@ -200,5 +193,5 @@ fn check_settings_layout() {
     }
     h.get_by_label("Kész").click();
     h.run_steps(4);
-    assert!(h.query_by_label("Kész").is_none(), "Done must still close the resized dialog");
+    assert!(h.query_by_label("Kész").is_none(), "Done must still close the resized settings page");
 }

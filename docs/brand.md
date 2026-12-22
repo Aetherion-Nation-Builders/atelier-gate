@@ -4,8 +4,8 @@ Atelier Gate is ArtCraft Launcher with a different name on the door, pointed at 
 apps. We keep the change small on purpose: upstream lands changes often, and every file we touch
 is a file that can conflict when we pull them in.
 
-**Renamed (what a person sees):** the window title, header (the Gate mark, "Atelier" and
-"Aetherion Nation"; upstream dropped its "Launcher" tag, so the "Gate" tag went with it), the
+**Renamed (what a person sees):** the window title, header (the Gate mark and "Atelier", in
+every logo style of Settings › Appearance; `crates/ui-egui/src/brand.rs`), the
 footer's Nation icon (where upstream shows Discord), Settings, the tray / menu-bar menu and tooltip, notifications, the
 "start when I log in" entry, messages, the Russian and Chinese catalogs, the app names in the
 catalog (Pigment, Quill, Reel, Lens, Seal, Prism, Press, Scribe, Podium, Ledger, Blueprint,
@@ -30,6 +30,11 @@ User-Agent (`AtelierGate/<version>`), and the settings folder on macOS and Windo
   GitHub directly (hourly per app once everything has loaded). `ARTCRAFT_LAUNCHER_FEED_URL` points Gate at a
   feed if the Nation runs one (since upstream's November changes, only in builds with the
   `local-mirror` feature).
+- No announcements: upstream's bell shows ArtCraft's signed notices from getartcraft.com.
+  `notices::ENABLED` is off, so Gate never asks for them.
+- No getartcraft.com at build time: upstream's core build script downloads ArtCraft's catalog and
+  icons; Gate's compiles in its own `catalog.toml` and `assets/app-icons/`.
+- App details pictures come from GitHub only (upstream asks getartcraft.com first).
 - A repo that can't be read (private, or with no published release) shows its app as "Coming
   soon". Gate installs nothing until the Atelier repos publish releases it can read.
 
