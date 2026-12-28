@@ -930,6 +930,7 @@ fn nightly_appimage_install_update_validate_approve_and_remove_transact_cleanly(
 }
 
 #[test]
+#[ignore = "Atelier Gate: BoxCraft is upstream's Developer Build with no Atelier app, so Gate has no BoxCraft layout (inert in Gate)"]
 fn boxcraft_macos_layout_admits_vz_helper_security_doc_and_runtime_payloads_and_keeps_other_apps_strict() {
     let boxcraft = Adapter::BoxCraftMacV1;
     let base: Vec<PathBuf> = [

@@ -102,7 +102,7 @@ fn a_missing_or_incomplete_outcome_is_an_error() {
         if let Some(data) = data {
             std::fs::write(dir.path().join(result_name(film.id)), data).unwrap();
         }
-        assert!(matches!(read_outcome(dir.path(), film), Outcome::Failed(e) if e.contains("Check which version of FilmCraft is installed")));
+        assert!(matches!(read_outcome(dir.path(), film), Outcome::Failed(e) if e.contains("Check which version of Reel is installed")));
     }
 }
 

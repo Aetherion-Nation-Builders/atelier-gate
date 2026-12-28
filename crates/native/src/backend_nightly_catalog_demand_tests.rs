@@ -1308,6 +1308,7 @@ fn review_followup_other_verification_failures_and_storage_failure_stay_blocked(
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn check_nightly_replays_cached_offer_when_nothing_is_due() {
     // Part 1: fresh offer replay when nothing is due (uses `test_catalog` so `reconciled_at` is
     // always fresh regardless of `BUILD_CATALOG_TOML` age in cached builds).
@@ -1371,6 +1372,7 @@ fn check_nightly_replays_cached_offer_when_nothing_is_due() {
 }
 
 #[test]
+#[ignore = "Atelier Gate: Developer Builds need ArtCraft's signed catalog, signing identities and storytold repos (inert in Gate)"]
 fn detect_nightly_records_reruns_when_requested_during_in_flight_pass() {
     let (_temp, mut backend, _requests) = setup();
     // First: a request while `detecting` is already set records `detect_pending` instead of being dropped.

@@ -1230,9 +1230,7 @@ mod linux_tests {
         assert!(known.contains("photocraft-bin"));
         assert!(known.contains("photocraft-git"));
         assert!(known.contains("ai.storyteller.photocraft"));
-        assert!(known.contains("io.tangencylabs.solidcraft"));
-        assert!(known.contains("ai.storyteller.solidcraft"));
-        assert!(known.contains("ai.storyteller.solvecraft"));
+        // Atelier Gate lists no community apps (SolidCraft, SolveCraft), so their packages aren't ours.
         for unrelated in ["unrelated-package", "photocraft-dev", "PhotoCraft", "ai.storyteller.unknown", ""] {
             assert_eq!(known.contains(unrelated), ours(unrelated), "mismatch for {unrelated:?}");
             assert!(!known.contains(unrelated));
@@ -1844,7 +1842,7 @@ mod tests {
                 root: UninstallRoot::Hklm64,
                 product_code: "{AAAA}".into(),
                 display_name: "PrintCraft".into(),
-                publisher: LEARNING_MACHINES.into(),
+                publisher: super::PUBLISHER.into(),
                 version: version::parse("0.2.1"),
                 install_location: None,
             },
@@ -1852,7 +1850,7 @@ mod tests {
                 root: UninstallRoot::Hkcu,
                 product_code: "{AAAA}".into(),
                 display_name: "PrintCraft".into(),
-                publisher: LEARNING_MACHINES.into(),
+                publisher: super::PUBLISHER.into(),
                 version: version::parse("0.2.1"),
                 install_location: None,
             },
@@ -1860,7 +1858,7 @@ mod tests {
                 root: UninstallRoot::Hkcu,
                 product_code: "{BBBB}".into(),
                 display_name: "PdfCraft".into(),
-                publisher: LEARNING_MACHINES.into(),
+                publisher: super::PUBLISHER.into(),
                 version: version::parse("0.9.0"),
                 install_location: None,
             },

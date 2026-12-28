@@ -5602,6 +5602,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: the release feed check reuses ArtCraft's signed hosted catalog, which Gate never fetches (hosted_catalog::ENABLED is false)"]
     fn feed_check_reuses_prefetched_hosted_catalog_without_duplicate_download() {
         use artcraft_launcher_core::hosted_catalog::{BUILD_CATALOG_SIG, BUILD_CATALOG_TOML, CATALOG_URL, SIGNATURE_URL};
         use std::time::SystemTime;
