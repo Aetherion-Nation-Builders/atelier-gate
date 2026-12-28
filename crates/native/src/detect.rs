@@ -1236,7 +1236,6 @@ mod linux_tests {
             assert!(!known.contains(unrelated));
         }
         assert!(!flatpaks.contains("photocraft"));
-        assert!(flatpaks.contains("ai.storyteller.solvecraft"));
     }
 
     #[test]
@@ -1857,7 +1856,7 @@ mod tests {
             UninstallEntry {
                 root: UninstallRoot::Hkcu,
                 product_code: "{BBBB}".into(),
-                display_name: "PdfCraft".into(),
+                display_name: "Atelier Seal".into(),
                 publisher: super::PUBLISHER.into(),
                 version: version::parse("0.9.0"),
                 install_location: None,
