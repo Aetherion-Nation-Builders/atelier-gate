@@ -1884,18 +1884,19 @@ mod tests {
         assert_eq!(record_scope_from_entries(pdf, "{AAAA}", &entries[..1]), Some(PerMachine));
 
         // UninstallFilters matches catalog apps (including former names & custom publishers) and the launcher.
+        // Atelier Gate: every app and the launcher are published as the Atelier publisher, under their
+        // product names and former names; Gate lists no community apps.
         let all_filters = UninstallFilters::new(None);
-        assert!(all_filters.matches_publisher(LEARNING_MACHINES));
-        assert!(all_filters.matches(LEARNING_MACHINES, "PrintCraft"));
-        assert!(all_filters.matches(LEARNING_MACHINES, "PdfCraft"));
-        assert!(all_filters.matches(LEARNING_MACHINES, "ArtCraft Launcher"));
-        assert!(all_filters.matches("SolidCraft contributors", "SolidCraft"));
+        assert!(all_filters.matches_publisher(super::PUBLISHER));
+        assert!(all_filters.matches(super::PUBLISHER, "PrintCraft"));
+        assert!(all_filters.matches(super::PUBLISHER, "Atelier Seal"));
+        assert!(all_filters.matches(super::PUBLISHER, "Atelier Gate"));
         assert!(!all_filters.matches_publisher("Other Publisher"));
-        assert!(!all_filters.matches(LEARNING_MACHINES, "Unrelated App"));
+        assert!(!all_filters.matches(super::PUBLISHER, "Unrelated App"));
 
         let pdf_only = UninstallFilters::new(Some(pdf));
-        assert!(pdf_only.matches(LEARNING_MACHINES, "PrintCraft"));
-        assert!(pdf_only.matches(LEARNING_MACHINES, "PdfCraft"));
-        assert!(!pdf_only.matches(LEARNING_MACHINES, "PhotoCraft"));
+        assert!(pdf_only.matches(super::PUBLISHER, "PrintCraft"));
+        assert!(pdf_only.matches(super::PUBLISHER, "Atelier Seal"));
+        assert!(!pdf_only.matches(super::PUBLISHER, "Atelier Pigment"));
     }
 }
