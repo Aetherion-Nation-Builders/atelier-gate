@@ -59,6 +59,8 @@ struct App {
     mac_team: Option<String>,
     mac_bundle_name: Option<String>,
     icon_sha256: String,
+    nightly_icon_url: Option<String>,
+    nightly_icon_sha256: Option<String>,
     details: Option<Details>,
 }
 
@@ -155,6 +157,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
         fs::write(out_icons.join(&icon_file), &icon_bytes)?;
         writeln!(icons, "        {:?} => include_bytes!(concat!(env!(\"OUT_DIR\"), \"/app-icons/{icon_file}\")),", app.id)?;
+        // Atelier Gate: no Nightly icons. Upstream downloads them from getartcraft.com at build
+        // time (`nightly_icon_url`); Gate never asks it, and our catalog names none.
+        if app.nightly_icon_url.is_some() || app.nightly_icon_sha256.is_some() {
+            return Err(format!("catalog.toml: {} names a Nightly icon, which Gate does not fetch", app.id).into());
+        }
 
         writeln!(
             apps,
@@ -197,7 +204,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     apps.push_str("];\n");
     details.push_str("];\n");
-    icons.push_str("        _ => return None,\n    })\n}\n");
+    icons.push_str("        _ => return None,\n    })\n}\n\n");
+    // Atelier Gate bundles no Nightly icons (see above): the app's own icon stands in.
+    icons.push_str("fn bundled_nightly_icon_png(_id: &str) -> Option<&'static [u8]> {\n    None\n}\n");
 
     fs::write(out.join("catalog.rs"), apps)?;
     fs::write(out.join("details.rs"), details)?;
