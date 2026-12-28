@@ -290,7 +290,7 @@ fn the_live_previews_parts_hold_in_a_narrow_window_at_the_largest_text_size(lang
     }
     // The Logo box is as wide as the preview's and none of the samples is in it, so a sample that is
     // too wide cannot move the bounds it is held to, as it could the progress bar's.
-    let logo = h.get_by_label(t("Wordmark, accent A")).rect();
+    let logo = h.get_by_label(t("Mark and name")).rect();
     let inside = box_around(&h, logo).shrink(20.0);
     let switch = h.get_by_role_and_label(Role::Switch, t("Switch")).rect();
     let buttons = ["Primary", "Secondary", "Danger", "Update all", "All", "Installed"].map(|label| (label, sample(&h, column, field, label).rect()));
