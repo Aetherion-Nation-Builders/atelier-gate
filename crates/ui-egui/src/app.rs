@@ -2558,6 +2558,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn catalog_event_syncs_nightly_entries_and_requests_refresh_after_in_flight_check() {
         struct NightlySpy {
             sent: Rc<RefCell<Vec<Command>>>,

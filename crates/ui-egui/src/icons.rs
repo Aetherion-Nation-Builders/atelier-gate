@@ -241,6 +241,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn nightly_icon_falls_back_to_bundled_or_app_icon_when_unactivated() {
         assert_eq!(nightly_icon_revision("photocraft"), "bundled");
         assert!(nightly_app("photocraft").is_some());
@@ -268,6 +269,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn build_time_catalog_nightly_icons_differ_from_stable_when_unactivated() {
         for id in ["boxcraft", "loopcraft", "stencilcraft"] {
             let Some(egui::ImageSource::Bytes { bytes: stable_bytes, .. }) = super::app(id) else {

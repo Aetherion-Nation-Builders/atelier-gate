@@ -2159,6 +2159,7 @@ mod build_date_tests {
         }
     }
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn nightly_entries_share_arc_allocations_on_clone_and_copy_on_write_on_event() {
         let mut state = NightlyState::new(None, None);
         assert!(state.entries.len() >= 2);
@@ -4222,6 +4223,7 @@ mod polish_tests {
     /// At the largest Text size a Classic Nightly card still holds its texts and its row of
     /// actions, on a narrow and on a wide card.
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn a_classic_nightly_card_holds_its_parts_at_the_largest_text_size() {
         use crate::card_style::CardLook;
         for width in [720.0, 1180.0] {
@@ -4364,6 +4366,7 @@ mod polish_tests {
     /// Exact colors keeps a picked text colour that is hard to read on every page, but not in a
     /// prompt that is answered on what it says, nor on its buttons.
     #[test]
+    #[ignore = "Atelier Gate: tests upstream's separate Nightly channel and Developer Builds, which no Atelier app has (CraftApp::has_separate_nightly_channel)"]
     fn prompts_read_with_text_colours_kept_as_picked() {
         use crate::app::Dialog;
         use crate::theme_draft::{Part, copy_named, set_exact, set_part};
