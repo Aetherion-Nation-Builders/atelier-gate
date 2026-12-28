@@ -240,6 +240,15 @@ pub fn app_icon_png(id: &str) -> Option<&'static [u8]> {
     bundled_app_icon_png(id)
 }
 
+/// A Craft App's darkened Developer Build icon (PNG), fetched from the signed hosted catalog
+/// (or build-time cache): used on the Developer Builds page.
+pub fn nightly_icon_png(id: &str) -> Option<&'static [u8]> {
+    if let Some(icon) = crate::hosted_catalog::nightly_icon(id) {
+        return Some(icon);
+    }
+    bundled_nightly_icon_png(id)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
